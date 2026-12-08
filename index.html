@@ -4,605 +4,1123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101b2d">
-<meta name="description" content="THAJFRANK LEGAL PORTAL - A modern digital gateway to legal knowledge, research and technology.">
-<title>THAJFRANK LEGAL PORTAL | Legal Knowledge Reimagined</title>
+<meta name="theme-color" content="#101d32">
+<title>THAJFRANK LEGAL PORTAL | Legal Research & Learning</title>
+<meta name="description" content="A professional legal research, learning and legal information platform.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{
-  --navy:#101b2d;
-  --navy2:#172943;
-  --gold:#d7b477;
-  --gold-light:#f0d9a9;
-  --white:#ffffff;
-  --paper:#f7f7f4;
-  --muted:#7c8795;
-  --line:#e8e9e8;
-  --shadow:0 18px 55px rgba(16,27,45,.10);
+:root {
+  --navy: #101d32;
+  --navy2: #172944;
+  --navy3: #203957;
+  --gold: #c5a15b;
+  --gold-light: #e4cc98;
+  --white: #ffffff;
+  --paper: #f5f6f8;
+  --ink: #182338;
+  --muted: #758094;
+  --line: #e7eaf0;
+  --success: #18865b;
+  --danger: #c44747;
+  --shadow: 0 18px 50px rgba(16,29,50,.09);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:'DM Sans',sans-serif;
-  background:var(--paper);
-  color:var(--navy);
-  overflow-x:hidden;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-button,input{font:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-a{text-decoration:none;color:inherit}
-button{cursor:pointer}
-::selection{background:var(--gold);color:var(--navy)}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+button, input, select {
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+button { cursor: pointer; }
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1180px, 92%);
+  margin: auto;
+}
 
 /* NAVIGATION */
-header{
-  height:82px;
-  padding:0 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:25px;
-  background:rgba(16,27,45,.97);
-  color:white;
-  position:sticky;
-  top:0;
-  z-index:100;
-  border-bottom:1px solid rgba(255,255,255,.08);
-  backdrop-filter:blur(14px);
+
+.topbar {
+  background: #0b1729;
+  color: #d7dfeb;
+  font-size: 11px;
+  padding: 8px 0;
+  letter-spacing: .4px;
 }
-.brand{display:flex;align-items:center;gap:12px;min-width:max-content}
-.brand-mark{
-  width:39px;height:39px;border:1px solid var(--gold);
-  display:grid;place-items:center;color:var(--gold);
-  font-family:'Playfair Display',serif;font-size:23px;
+
+.topbar-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
 }
-.brand-name{font-size:14px;font-weight:700;letter-spacing:1.4px}
-.brand-name span{display:block;color:var(--gold);font-size:10px;letter-spacing:3px;margin-top:4px}
-.nav-links{display:flex;align-items:center;gap:31px}
-.nav-links a{
-  color:#d9dfe8;font-size:13px;transition:.25s;position:relative;
+
+.navbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
-.nav-links a:after{
-  content:"";position:absolute;bottom:-9px;left:0;width:0;height:2px;
-  background:var(--gold);transition:.25s;
+
+.nav-inner {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
 }
-.nav-links a:hover{color:var(--gold-light)}
-.nav-links a:hover:after{width:100%}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.btn{
-  border:0;display:inline-flex;justify-content:center;align-items:center;
-  gap:9px;padding:13px 21px;border-radius:4px;font-size:12px;
-  font-weight:700;letter-spacing:.3px;transition:.28s;
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
 }
-.btn-gold{background:var(--gold);color:var(--navy)}
-.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 9px 22px #d7b47735}
-.btn-outline{border:1px solid #687487;color:white;background:transparent}
-.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
-.btn-dark{background:var(--navy);color:white}
-.btn-dark:hover{background:#243b5c;transform:translateY(-2px)}
-.mobile-menu{display:none;background:none;border:0;color:white;font-size:25px}
+
+.brand-name {
+  color: var(--navy);
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1.1px;
+}
+
+.brand-name span { color: var(--gold); }
+
+.brand-subtitle {
+  font-size: 9px;
+  color: #798397;
+  letter-spacing: 2px;
+  margin-top: 6px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #4c586c;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  border: none;
+  border-radius: 4px;
+  padding: 12px 19px;
+  font-size: 12px;
+  font-weight: bold;
+  transition: .25s;
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--navy3);
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #142139;
+}
+
+.btn-gold:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid #d6dce5;
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: #9b7839;
+}
+
+.mobile-menu {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 25px;
+  color: var(--navy);
+}
 
 /* HERO */
-.hero{
-  min-height:620px;
+
+.hero {
   background:
-    radial-gradient(ellipse at 80% 20%,rgba(215,180,119,.15),transparent 38%),
-    linear-gradient(112deg,#101b2d 0%,#172943 65%,#213650 100%);
-  color:white;padding:100px 8% 95px;
-  display:flex;align-items:center;position:relative;overflow:hidden;
+    radial-gradient(circle at 80% 20%, rgba(197,161,91,.14), transparent 28%),
+    linear-gradient(115deg, #101d32 0%, #172944 65%, #203957 100%);
+  color: white;
+  padding: 100px 0 95px;
+  position: relative;
+  overflow: hidden;
 }
-.hero:before{
-  content:"§";position:absolute;right:8%;top:5%;
-  font-family:'Playfair Display',serif;font-size:430px;
-  color:rgba(255,255,255,.025);line-height:1;pointer-events:none;
-}
-.hero-content{max-width:760px;position:relative;z-index:2;animation:rise .9s ease both}
-.eyebrow{
-  color:var(--gold);font-size:11px;letter-spacing:4px;
-  text-transform:uppercase;margin-bottom:27px;font-weight:700;
-}
-.hero h1{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(43px,6.5vw,76px);
-  line-height:1.08;font-weight:500;letter-spacing:-1.8px;
-  max-width:800px;margin-bottom:26px;
-}
-.hero h1 span{color:var(--gold)}
-.hero-description{
-  color:#c5cfdb;font-size:16px;line-height:1.9;
-  max-width:610px;
-}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:36px}
-.hero-note{
-  margin-top:65px;display:flex;align-items:center;gap:15px;
-  color:#aeb9c8;font-size:11px;letter-spacing:1px;
-}
-.hero-note:before{content:"";width:43px;height:1px;background:var(--gold)}
 
-/* TRUST STRIP */
-.trust-strip{
-  background:#fff;display:grid;grid-template-columns:repeat(3,1fr);
-  padding:25px 8%;border-bottom:1px solid var(--line);
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 50%;
+  right: -120px;
+  bottom: -250px;
+  box-shadow: 0 0 0 55px rgba(255,255,255,.018),
+              0 0 0 110px rgba(255,255,255,.015);
 }
-.trust-item{text-align:center;border-right:1px solid var(--line)}
-.trust-item:last-child{border:0}
-.trust-item strong{font-family:'Playfair Display',serif;font-size:19px;font-weight:600}
-.trust-item span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
 
-/* SECTIONS */
-.section{padding:90px 8%}
-.section-heading{text-align:center;max-width:650px;margin:0 auto 48px}
-.section-label{color:#a47b3f;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
-.section-heading h2{
-  font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,43px);
-  font-weight:600;margin:13px 0;
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
 }
-.section-heading p{color:var(--muted);font-size:14px;line-height:1.8}
-.services-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:19px;
-}
-.service-card{
-  background:white;border:1px solid var(--line);padding:30px 27px;
-  min-height:220px;position:relative;overflow:hidden;
-  transition:.35s;border-radius:5px;
-}
-.service-card:before{
-  content:"";position:absolute;left:0;top:0;width:0;height:3px;
-  background:var(--gold);transition:.35s;
-}
-.service-card:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:#e0d3b9}
-.service-card:hover:before{width:100%}
-.service-icon{
-  width:45px;height:45px;display:grid;place-items:center;
-  background:#f5f1e9;color:#9c773d;font-size:21px;margin-bottom:23px;
-  border-radius:4px;
-}
-.service-card h3{font-size:16px;margin-bottom:11px}
-.service-card p{font-size:12px;line-height:1.8;color:var(--muted)}
-.card-number{position:absolute;right:22px;top:22px;color:#d9dce0;font-size:11px}
 
-/* FEATURE */
-.feature{
-  background:#101b2d;color:white;padding:80px 8%;
-  display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center;
+.eyebrow {
+  color: var(--gold-light);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 10px;
+  font-weight: bold;
+  margin-bottom: 23px;
 }
-.feature-copy .section-label{color:var(--gold)}
-.feature-copy h2{
-  font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,46px);
-  line-height:1.2;margin:18px 0;
-}
-.feature-copy p{font-size:14px;color:#bdc7d4;line-height:1.9}
-.feature-points{margin-top:27px;display:grid;gap:15px}
-.feature-point{display:flex;align-items:center;gap:13px;color:#e2e6ed;font-size:13px}
-.check{color:var(--gold);font-size:17px}
-.feature-panel{
-  border:1px solid #40516a;background:linear-gradient(145deg,#1b2c45,#142238);
-  padding:34px;border-radius:6px;box-shadow:0 25px 70px #0003;
-}
-.panel-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18;padding-bottom:19px}
-.panel-top strong{font-size:13px;letter-spacing:1px}
-.panel-status{font-size:10px;color:var(--gold);border:1px solid #d7b47755;padding:6px 10px}
-.panel-content{padding-top:25px}
-.panel-line{height:8px;background:#ffffff12;border-radius:10px;margin:14px 0}
-.panel-line.short{width:55%}
-.panel-line.medium{width:78%}
-.panel-boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:27px}
-.panel-box{padding:17px;background:#ffffff09;border:1px solid #ffffff13}
-.panel-box span{font-size:22px;color:var(--gold)}
-.panel-box p{font-size:10px;color:#b9c4d2;margin-top:9px}
 
-/* ABOUT */
-.about{background:#f0f1ef;text-align:center}
-.about-inner{max-width:790px;margin:auto}
-.about h2{font-family:'Playfair Display',serif;font-size:39px;margin:14px 0}
-.about p{color:#697486;font-size:14px;line-height:2}
+.hero h1 {
+  font-size: clamp(34px, 5.2vw, 59px);
+  line-height: 1.13;
+  letter-spacing: -.9px;
+  margin-bottom: 23px;
+  font-weight: 800;
+}
 
-/* CTA */
-.cta{padding:75px 8%;text-align:center;background:#fff}
-.cta h2{font-family:'Playfair Display',serif;font-size:36px;margin-bottom:13px}
-.cta p{font-size:13px;color:var(--muted);margin-bottom:25px}
+.hero h1 span { color: var(--gold-light); }
+
+.hero-description {
+  color: #c2ccda;
+  font-size: 14px;
+  max-width: 610px;
+  line-height: 2;
+  margin-bottom: 33px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.hero-buttons .btn { padding: 15px 23px; }
+
+.hero-note {
+  color: #aebacc;
+  font-size: 10px;
+  margin-top: 35px;
+  letter-spacing: .6px;
+}
+
+/* SECTION GENERAL */
+
+.section {
+  padding: 82px 0;
+}
+
+.section-heading {
+  max-width: 650px;
+  margin-bottom: 37px;
+}
+
+.section-label {
+  color: #a78343;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.section-heading h2 {
+  color: var(--navy);
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* FEATURES */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature-card {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 29px 25px;
+  border-radius: 7px;
+  transition: .3s;
+  min-height: 210px;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+  border-color: #d7c49e;
+}
+
+.feature-icon {
+  width: 43px;
+  height: 43px;
+  background: #f5f1e8;
+  color: #a78343;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  color: var(--navy);
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.card-link {
+  display: inline-block;
+  color: #a78343;
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: 17px;
+}
+
+/* ABOUT STRIP */
+
+.about-strip {
+  background: #eaeef3;
+  padding: 55px 0;
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.about-inner h2 {
+  color: var(--navy);
+  font-size: 27px;
+  line-height: 1.4;
+}
+
+.about-inner p {
+  color: #68758a;
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* LANGUAGE */
+
+.language-section {
+  background: white;
+  padding: 35px 0;
+}
+
+.language-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.language-inner h3 {
+  color: var(--navy);
+  font-size: 16px;
+}
+
+.language-inner p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.language-tag {
+  border: 1px solid #e1e5eb;
+  padding: 9px 15px;
+  border-radius: 3px;
+  color: #68758a;
+  font-size: 11px;
+  font-weight: bold;
+}
 
 /* FOOTER */
-footer{background:#0b1423;color:#b9c3d0;padding:48px 8% 25px}
-.footer-main{display:grid;grid-template-columns:2fr 1fr 1fr;gap:45px;padding-bottom:38px}
-.footer-about p{max-width:370px;font-size:12px;line-height:1.9;color:#929eae;margin-top:17px}
-.footer-column h4{color:white;font-size:12px;margin-bottom:17px}
-.footer-column a{display:block;font-size:11px;color:#9eabba;margin:12px 0;transition:.2s}
-.footer-column a:hover{color:var(--gold)}
-.footer-bottom{border-top:1px solid #ffffff18;padding-top:20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:10px;color:#8995a5}
+
+footer {
+  background: #0b1729;
+  color: #aeb9c9;
+  padding: 55px 0 22px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 35px;
+}
+
+.footer-brand {
+  color: white;
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.footer-brand span { color: var(--gold); }
+
+.footer-description {
+  font-size: 11px;
+  max-width: 320px;
+  line-height: 2;
+  color: #93a0b2;
+}
+
+footer h4 {
+  color: white;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 11px;
+}
+
+.footer-links a:hover { color: var(--gold-light); }
+
+.copyright {
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding-top: 20px;
+  text-align: center;
+  font-size: 10px;
+  color: #78869a;
+}
 
 /* AUTH MODAL */
-.modal-backdrop{
-  position:fixed;inset:0;background:rgba(5,12,22,.76);
-  backdrop-filter:blur(9px);z-index:300;display:none;
-  align-items:center;justify-content:center;padding:20px;
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5,13,25,.76);
+  z-index: 500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
 }
-.modal-backdrop.active{display:flex;animation:fade .25s ease}
-.auth-modal{
-  background:#fff;width:100%;max-width:440px;border-radius:8px;
-  padding:37px;position:relative;box-shadow:0 30px 100px #0005;
-  animation:modalIn .35s ease;
+
+.modal-overlay.active { display: flex; }
+
+.auth-modal {
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  border-radius: 7px;
+  padding: 35px;
+  position: relative;
+  box-shadow: 0 25px 80px rgba(0,0,0,.25);
 }
-.close-modal{
-  position:absolute;right:18px;top:16px;border:0;background:none;
-  font-size:25px;color:#8490a0;
+
+.close-modal {
+  position: absolute;
+  right: 18px;
+  top: 15px;
+  border: none;
+  background: none;
+  font-size: 23px;
+  color: #7a8494;
 }
-.auth-brand{text-align:center;margin-bottom:25px}
-.auth-brand .brand-mark{margin:0 auto 12px;background:var(--navy);width:43px;height:43px}
-.auth-brand h2{font-family:'Playfair Display',serif;font-size:25px}
-.auth-brand p{font-size:11px;color:var(--muted);margin-top:7px}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#f1f2f3;padding:4px;border-radius:5px;margin-bottom:24px}
-.auth-tab{padding:11px;border:0;background:transparent;font-size:12px;color:#748092;border-radius:4px}
-.auth-tab.active{background:white;color:var(--navy);font-weight:700;box-shadow:0 2px 8px #0000000c}
-.auth-form{display:none}
-.auth-form.active{display:block;animation:fade .25s ease}
-.form-group{margin-bottom:16px}
-.form-group label{display:block;font-size:11px;font-weight:700;margin-bottom:8px;color:#38465a}
-.form-group input{
-  width:100%;height:46px;border:1px solid #dfe3e7;border-radius:4px;
-  padding:0 13px;font-size:13px;outline:none;transition:.2s;background:#fff;
+
+.modal-brand {
+  color: var(--navy);
+  font-weight: 900;
+  font-size: 19px;
+  letter-spacing: .8px;
+  margin-bottom: 25px;
 }
-.form-group input:focus{border-color:#b18b50;box-shadow:0 0 0 3px #d7b47720}
-.auth-submit{width:100%;margin-top:7px;height:47px}
-.auth-message{font-size:12px;line-height:1.6;margin-top:15px;text-align:center;min-height:18px}
-.auth-message.error{color:#c0392b}
-.auth-message.success{color:#28784b}
-.auth-foot{text-align:center;font-size:10px;color:#929baa;margin-top:20px;line-height:1.7}
+
+.modal-brand span { color: var(--gold); }
+
+.auth-modal h2 {
+  color: var(--navy);
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.auth-intro {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 23px;
+}
+
+.form-group { margin-bottom: 16px; }
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: bold;
+  color: #445168;
+  margin-bottom: 7px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 13px 12px;
+  border: 1px solid #dce1e9;
+  border-radius: 4px;
+  outline: none;
+  font-size: 12px;
+  background: #fbfcfd;
+}
+
+.form-group input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(197,161,91,.12);
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 5px;
+  padding: 14px;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 20px;
+}
+
+.auth-switch button {
+  border: none;
+  background: none;
+  color: #a78343;
+  font-weight: bold;
+}
+
+.auth-message {
+  font-size: 11px;
+  padding: 11px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  display: none;
+}
+
+.auth-message.error {
+  display: block;
+  color: #9c3030;
+  background: #fff0f0;
+}
+
+.auth-message.success {
+  display: block;
+  color: #176b4b;
+  background: #eaf8f1;
+}
 
 /* DASHBOARD */
-#dashboard{display:none;min-height:75vh;padding:65px 8%}
-.dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:35px}
-.dashboard-head h1{font-family:'Playfair Display',serif;font-size:36px}
-.dashboard-head p{font-size:13px;color:var(--muted);margin-top:8px}
-.dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.dash-card{background:white;border:1px solid var(--line);padding:25px;border-radius:5px}
-.dash-card span{font-size:23px;color:#a47b3f}
-.dash-card h3{font-size:15px;margin:17px 0 8px}
-.dash-card p{font-size:12px;color:var(--muted);line-height:1.7}
-.coming{font-size:9px;color:#9b783f;letter-spacing:1px;margin-top:16px;display:inline-block}
 
-/* ANIMATIONS */
-@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
-.reveal.visible{opacity:1;transform:translateY(0)}
+#dashboard {
+  display: none;
+  min-height: 100vh;
+  background: #f4f6f9;
+}
 
-/* RESPONSIVE */
-@media(max-width:900px){
-  .nav-links{gap:16px}
-  .services-grid{grid-template-columns:repeat(2,1fr)}
-  .feature{gap:35px}
+.dashboard-top {
+  background: var(--navy);
+  color: white;
+  padding: 18px 0;
 }
-@media(max-width:650px){
-  header{height:70px;padding:0 5%}
-  .brand-name{font-size:12px}
-  .brand-mark{width:34px;height:34px}
-  .mobile-menu{display:block}
-  .nav-links{
-    display:none;position:absolute;top:70px;left:0;width:100%;
-    background:#101b2d;padding:25px 7%;flex-direction:column;
-    align-items:flex-start;border-top:1px solid #ffffff15;
-  }
-  .nav-links.open{display:flex}
-  .nav-actions .btn{padding:10px 12px;font-size:10px}
-  .hero{min-height:570px;padding:75px 7%}
-  .hero h1{letter-spacing:-1px}
-  .hero-description{font-size:14px}
-  .trust-strip{padding:22px 4%}
-  .trust-item strong{font-size:15px}
-  .trust-item span{font-size:9px}
-  .section{padding:70px 6%}
-  .services-grid{grid-template-columns:1fr}
-  .service-card{min-height:190px}
-  .feature{grid-template-columns:1fr;padding:70px 7%}
-  .feature-panel{padding:24px}
-  .about h2{font-size:31px}
-  .footer-main{grid-template-columns:1fr;gap:25px}
-  .dashboard-grid{grid-template-columns:1fr}
-  #dashboard{padding:45px 6%}
-  .auth-modal{padding:30px 23px}
-  .cta h2{font-size:30px}
+
+.dashboard-top-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
 }
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
+
+.dashboard-top h2 {
+  font-size: 17px;
+  letter-spacing: .7px;
+}
+
+.dashboard-top p {
+  color: #b6c1d0;
+  font-size: 10px;
+}
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 245px 1fr;
+  min-height: calc(100vh - 70px);
+}
+
+.sidebar {
+  background: white;
+  border-right: 1px solid var(--line);
+  padding: 30px 20px;
+}
+
+.sidebar-label {
+  color: #9aa3b1;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  margin: 18px 0 12px;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 12px 13px;
+  border-radius: 4px;
+  color: #566277;
+  font-size: 11px;
+  margin-bottom: 5px;
+  cursor: pointer;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: #f3f0e9;
+  color: #96723a;
+}
+
+.dashboard-main { padding: 35px; }
+
+.welcome-panel {
+  background: linear-gradient(110deg, #14243c, #243d5d);
+  color: white;
+  padding: 30px;
+  border-radius: 6px;
+  margin-bottom: 28px;
+}
+
+.welcome-panel small {
+  color: var(--gold-light);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.welcome-panel h1 {
+  font-size: 25px;
+  margin: 10px 0;
+}
+
+.welcome-panel p {
+  color: #c3cedc;
+  font-size: 12px;
+}
+
+.dashboard-section-title {
+  color: var(--navy);
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.dashboard-card {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 23px;
+  border-radius: 5px;
+  min-height: 150px;
+}
+
+.dashboard-card .feature-icon {
+  width: 35px;
+  height: 35px;
+  font-size: 16px;
+  margin-bottom: 13px;
+}
+
+.dashboard-card h3 {
+  color: var(--navy);
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.dashboard-card p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.dashboard-card .status {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 9px;
+  color: #9a783f;
+  background: #f8f2e7;
+  padding: 5px 8px;
+  border-radius: 3px;
+}
+
+.profile-panel {
+  background: white;
+  padding: 22px;
+  margin-top: 25px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.profile-panel h3 {
+  font-size: 14px;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.profile-panel p {
+  color: #68758a;
+  font-size: 11px;
+  margin: 7px 0;
+  word-break: break-word;
+}
+
+.dashboard-notice {
+  background: #fff8e9;
+  border: 1px solid #ead8b3;
+  color: #81632e;
+  padding: 13px 15px;
+  border-radius: 4px;
+  font-size: 10px;
+  margin-top: 22px;
+}
+
+@media(max-width: 850px) {
+  .nav-links { display: none; }
+  .mobile-menu { display: block; }
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-layout { grid-template-columns: 1fr; }
+  .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
+  .sidebar nav { display: flex; flex-wrap: wrap; gap: 5px; }
+  .sidebar-label { width: 100%; }
+  .dashboard-main { padding: 22px 4%; }
+}
+
+@media(max-width: 560px) {
+  .topbar-content { justify-content: center; text-align: center; }
+  .nav-inner { min-height: 70px; }
+  .brand-name { font-size: 17px; }
+  .brand-subtitle { font-size: 8px; }
+  .nav-actions .btn { padding: 10px 11px; font-size: 10px; }
+  .hero { padding: 75px 0; }
+  .hero h1 { font-size: 36px; }
+  .hero-description { font-size: 12px; }
+  .section { padding: 60px 0; }
+  .feature-grid,
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .about-inner { grid-template-columns: 1fr; gap: 18px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .auth-modal { padding: 28px 22px; }
+  .dashboard-top-inner { align-items: flex-start; flex-direction: column; }
+  .welcome-panel h1 { font-size: 21px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <a href="#home" class="brand">
-    <div class="brand-mark">T</div>
-    <div class="brand-name">THAJFRANK<span>LEGAL PORTAL</span></div>
-  </a>
+<div id="publicSite">
 
-  <nav class="nav-links" id="navLinks">
-    <a href="#home">Home</a>
-    <a href="#services">Explore</a>
-    <a href="#innovation">Innovation</a>
-    <a href="#about">About</a>
-  </nav>
-
-  <div class="nav-actions" id="guestActions">
-    <button class="btn btn-outline" onclick="openAuth('signin')">Sign In</button>
-    <button class="btn btn-gold" onclick="openAuth('signup')">Get Started ↗</button>
-  </div>
-
-  <div class="nav-actions" id="userActions" style="display:none">
-    <button class="btn btn-outline" onclick="showDashboard()">My Dashboard</button>
-    <button class="btn btn-gold" onclick="logout()">Sign Out</button>
-  </div>
-
-  <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
-</header>
-
-<main id="publicContent">
-
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">Law · Technology · Knowledge</div>
-    <h1>Where Legal Knowledge Meets <span>Innovation.</span></h1>
-    <p class="hero-description">
-      Discover a smarter way to explore the law. Access legal learning resources,
-      understand Tanzanian legislation, explore judicial decisions and experience
-      the possibilities of modern legal technology.
-    </p>
-    <div class="hero-actions">
-      <button class="btn btn-gold" onclick="openAuth('signup')">Create Your Account ↗</button>
-      <a href="#services" class="btn btn-outline">Explore the Platform</a>
-    </div>
-    <div class="hero-note">A NEW PERSPECTIVE ON LEGAL KNOWLEDGE</div>
-  </div>
-</section>
-
-<div class="trust-strip">
-  <div class="trust-item"><strong>Legal Research</strong><span>Explore legal information</span></div>
-  <div class="trust-item"><strong>Legal Education</strong><span>Learn and develop</span></div>
-  <div class="trust-item"><strong>Digital Innovation</strong><span>Technology for law</span></div>
-</div>
-
-<section class="section" id="services">
-  <div class="section-heading reveal">
-    <div class="section-label">Discover the platform</div>
-    <h2>Everything Begins With Knowledge.</h2>
-    <p>A growing collection of digital legal resources designed to support learning, research and professional development.</p>
-  </div>
-
-  <div class="services-grid">
-    <article class="service-card reveal">
-      <span class="card-number">01</span>
-      <div class="service-icon">⚖</div>
-      <h3>Tanzanian Laws</h3>
-      <p>Explore legislation, legal provisions and statutory materials relevant to the Tanzanian legal system.</p>
-    </article>
-    <article class="service-card reveal">
-      <span class="card-number">02</span>
-      <div class="service-icon">▤</div>
-      <h3>Learning Centre</h3>
-      <p>Discover educational resources, study materials and structured learning support for law students.</p>
-    </article>
-    <article class="service-card reveal">
-      <span class="card-number">03</span>
-      <div class="service-icon">⚖</div>
-      <h3>Case Law Library</h3>
-      <p>Explore judicial decisions and develop a deeper understanding of legal reasoning and principles.</p>
-    </article>
-    <article class="service-card reveal">
-      <span class="card-number">04</span>
-      <div class="service-icon">✎</div>
-      <h3>Question Bank</h3>
-      <p>Prepare for assessments through legal questions, revision exercises and academic practice.</p>
-    </article>
-    <article class="service-card reveal">
-      <span class="card-number">05</span>
-      <div class="service-icon">✧</div>
-      <h3>AI Legal Assistant</h3>
-      <p>A planned AI-powered research companion to support legal learning and information discovery.</p>
-    </article>
-    <article class="service-card reveal">
-      <span class="card-number">06</span>
-      <div class="service-icon">文</div>
-      <h3>Bilingual Experience</h3>
-      <p>Bringing legal knowledge closer to users through English and Kiswahili language support.</p>
-    </article>
-  </div>
-</section>
-
-<section class="feature" id="innovation">
-  <div class="feature-copy reveal">
-    <div class="section-label">The next generation of legal learning</div>
-    <h2>Making Legal Knowledge More Accessible.</h2>
-    <p>
-      Legal knowledge should be easier to discover, understand and use.
-      THAJFRANK LEGAL PORTAL is being developed to bring learning resources,
-      legal research and digital innovation into one accessible environment.
-    </p>
-    <div class="feature-points">
-      <div class="feature-point"><span class="check">✦</span> A focused legal learning environment</div>
-      <div class="feature-point"><span class="check">✦</span> A growing collection of research resources</div>
-      <div class="feature-point"><span class="check">✦</span> A modern and accessible digital experience</div>
+  <div class="topbar">
+    <div class="container topbar-content">
+      <span>LEGAL KNOWLEDGE • RESEARCH • LEARNING</span>
+      <span>TANZANIA | ENGLISH & KISWAHILI</span>
     </div>
   </div>
 
-  <div class="feature-panel reveal">
-    <div class="panel-top">
-      <strong>LEGAL KNOWLEDGE HUB</strong>
-      <span class="panel-status">PLATFORM PREVIEW</span>
-    </div>
-    <div class="panel-content">
-      <div class="panel-line medium"></div>
-      <div class="panel-line"></div>
-      <div class="panel-line short"></div>
-      <div class="panel-boxes">
-        <div class="panel-box"><span>⚖</span><p>Legal Research</p></div>
-        <div class="panel-box"><span>▤</span><p>Learning Resources</p></div>
-        <div class="panel-box"><span>✧</span><p>Digital Innovation</p></div>
-        <div class="panel-box"><span>文</span><p>Language Access</p></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-name">THAJFRANK <span>LEGAL</span></div>
+        <div class="brand-subtitle">LEGAL RESEARCH PORTAL</div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Resources</a>
+        <a href="#about">About</a>
+        <a href="#language">Language</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="openAuth('login')">Sign In</button>
+        <button class="btn btn-primary" onclick="openAuth('signup')">Create Account</button>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<section class="section about" id="about">
-  <div class="about-inner reveal">
-    <div class="section-label">Our vision</div>
-    <h2>About THAJFRANK LEGAL PORTAL</h2>
-    <p>
-      THAJFRANK LEGAL PORTAL is a legal technology initiative focused on
-      connecting law, education and technology. Our vision is to make legal
-      knowledge and research resources more accessible through a modern,
-      user-centred digital platform.
-    </p>
-  </div>
-</section>
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">A smarter approach to legal knowledge</div>
+          <h1>Knowledge of Law.<br><span>Power of Understanding.</span></h1>
+          <p class="hero-description">
+            A digital legal platform designed to support legal research,
+            academic learning and access to legal information, with a focus
+            on the Tanzanian legal system.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-gold" onclick="openAuth('signup')">Get Started →</button>
+            <a href="#services" class="btn btn-outline" style="color:white;border-color:#8290a4">Explore Platform</a>
+          </div>
+          <div class="hero-note">RESEARCH · LEARN · UNDERSTAND · APPLY</div>
+        </div>
+      </div>
+    </section>
 
-<section class="cta">
-  <div class="section-label">Your legal learning journey starts here</div>
-  <h2>Be Part of the Experience.</h2>
-  <p>Create an account and join the growing THAJFRANK LEGAL PORTAL community.</p>
-  <button class="btn btn-dark" onclick="openAuth('signup')">Join the Portal ↗</button>
-</section>
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-label">Explore the platform</div>
+          <h2>Your gateway to legal knowledge and research</h2>
+          <p>
+            Access a structured learning and research environment built
+            to make legal information easier to explore and understand.
+          </p>
+        </div>
 
-</main>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">§</div>
+            <h3>Tanzanian Laws</h3>
+            <p>Explore legislation, statutory provisions and legal materials relevant to Tanzania.</p>
+            <a href="#" class="card-link" onclick="requireLogin(event)">Explore resources →</a>
+          </article>
 
-<!-- USER DASHBOARD -->
-<section id="dashboard">
-  <div class="dashboard-head">
-    <div>
-      <div class="section-label">Personal workspace</div>
-      <h1>Welcome, <span id="userName">Member</span>.</h1>
-      <p>Your personal THAJFRANK LEGAL PORTAL workspace.</p>
+          <article class="feature-card">
+            <div class="feature-icon">▤</div>
+            <h3>Case Law Library</h3>
+            <p>A dedicated space for discovering and studying judicial decisions and legal precedents.</p>
+            <a href="#" class="card-link" onclick="requireLogin(event)">Explore cases →</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">✎</div>
+            <h3>Learning Centre</h3>
+            <p>Organised legal learning materials to support students and independent learners.</p>
+            <a href="#" class="card-link" onclick="requireLogin(event)">Start learning →</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">?</div>
+            <h3>Question Bank</h3>
+            <p>Prepare for assessments through a planned legal question and practice environment.</p>
+            <a href="#" class="card-link" onclick="requireLogin(event)">Practise now →</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">AI</div>
+            <h3>AI Legal Assistant</h3>
+            <p>A planned AI-powered legal information assistant for research and learning support.</p>
+            <a href="#" class="card-link" onclick="requireLogin(event)">Access portal →</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">⌕</div>
+            <h3>Legal Research</h3>
+            <p>A central environment for organising legal research and accessing relevant materials.</p>
+            <a href="#" class="card-link" onclick="requireLogin(event)">Explore research →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-strip" id="about">
+      <div class="container about-inner">
+        <div>
+          <div class="section-label">Our purpose</div>
+          <h2>Making legal knowledge more accessible, organised and understandable.</h2>
+        </div>
+        <p>
+          THAJFRANK LEGAL PORTAL is being developed as a digital legal
+          knowledge environment. Its purpose is to bring legal learning,
+          research tools and legal information together in one accessible
+          platform. The platform will continue to expand as new resources
+          and features are developed.
+        </p>
+      </div>
+    </section>
+
+    <section class="language-section" id="language">
+      <div class="container language-inner">
+        <div>
+          <h3>Legal knowledge without language barriers.</h3>
+          <p>Designed with English and Kiswahili users in mind.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <span class="language-tag">ENGLISH</span>
+          <span class="language-tag">KISWAHILI</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">THAJFRANK <span>LEGAL</span></div>
+          <p class="footer-description">
+            A digital platform for legal research, learning and access
+            to legal information, with a focus on Tanzania.
+          </p>
+        </div>
+        <div>
+          <h4>PLATFORM</h4>
+          <div class="footer-links">
+            <a href="#services">Legal Resources</a>
+            <a href="#services">Learning Centre</a>
+            <a href="#services">Case Law</a>
+            <a href="#services">Question Bank</a>
+          </div>
+        </div>
+        <div>
+          <h4>ACCOUNT</h4>
+          <div class="footer-links">
+            <a href="#" onclick="openAuth('login');return false;">Sign In</a>
+            <a href="#" onclick="openAuth('signup');return false;">Create Account</a>
+            <a href="#about">About the Portal</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 THAJFRANK LEGAL PORTAL. All rights reserved.
+      </div>
     </div>
-    <button class="btn btn-dark" onclick="showHome()">← Back to Home</button>
-  </div>
-
-  <div class="dashboard-grid">
-    <article class="dash-card">
-      <span>⚖</span>
-      <h3>Tanzanian Laws</h3>
-      <p>Explore legislation and legal provisions.</p>
-      <small class="coming">CONTENT COMING SOON</small>
-    </article>
-    <article class="dash-card">
-      <span>▤</span>
-      <h3>Learning Centre</h3>
-      <p>Access learning materials and study resources.</p>
-      <small class="coming">CONTENT COMING SOON</small>
-    </article>
-    <article class="dash-card">
-      <span>⚖</span>
-      <h3>Case Law Library</h3>
-      <p>Discover judicial decisions and legal principles.</p>
-      <small class="coming">CONTENT COMING SOON</small>
-    </article>
-    <article class="dash-card">
-      <span>✎</span>
-      <h3>Question Bank</h3>
-      <p>Practice legal questions and revision exercises.</p>
-      <small class="coming">CONTENT COMING SOON</small>
-    </article>
-    <article class="dash-card">
-      <span>✧</span>
-      <h3>AI Legal Assistant</h3>
-      <p>AI-assisted legal learning and research.</p>
-      <small class="coming">IN DEVELOPMENT</small>
-    </article>
-    <article class="dash-card">
-      <span>◎</span>
-      <h3>My Account</h3>
-      <p id="accountEmail">Your registered account information.</p>
-      <small class="coming">ACCOUNT ACTIVE</small>
-    </article>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-main">
-    <div class="footer-about">
-      <a href="#home" class="brand">
-        <div class="brand-mark">T</div>
-        <div class="brand-name">THAJFRANK<span>LEGAL PORTAL</span></div>
-      </a>
-      <p>Your digital gateway to legal knowledge. Connecting law, education and technology through one modern platform.</p>
-    </div>
-    <div class="footer-column">
-      <h4>Explore</h4>
-      <a href="#services">Our Platform</a>
-      <a href="#innovation">Innovation</a>
-      <a href="#about">About Us</a>
-    </div>
-    <div class="footer-column">
-      <h4>Your Account</h4>
-      <a href="#" onclick="openAuth('signin');return false">Sign In</a>
-      <a href="#" onclick="openAuth('signup');return false">Create Account</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 THAJFRANK LEGAL TECH. All rights reserved.</span>
-    <span>LAW · TECHNOLOGY · KNOWLEDGE</span>
-  </div>
-</footer>
+  </footer>
+</div>
 
 <!-- AUTHENTICATION MODAL -->
-<div class="modal-backdrop" id="authModal">
-  <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-    <button class="close-modal" onclick="closeAuth()" aria-label="Close">×</button>
 
-    <div class="auth-brand">
-      <div class="brand-mark">T</div>
-      <h2 id="authTitle">Welcome Back.</h2>
-      <p>Access your THAJFRANK LEGAL PORTAL account.</p>
+<div class="modal-overlay" id="authModal">
+  <div class="auth-modal">
+    <button class="close-modal" onclick="closeAuth()">×</button>
+
+    <div class="modal-brand">THAJFRANK <span>LEGAL</span></div>
+
+    <div id="loginForm">
+      <h2>Welcome Back</h2>
+      <p class="auth-intro">Sign in to access your legal learning portal.</p>
+
+      <div id="loginMessage" class="auth-message"></div>
+
+      <form onsubmit="loginUser(event)">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required>
+        </div>
+        <button class="btn btn-primary auth-submit" id="loginButton" type="submit">SIGN IN</button>
+      </form>
+
+      <div class="auth-switch">
+        Don't have an account?
+        <button onclick="switchAuth('signup')">Create account</button>
+      </div>
     </div>
 
-    <div class="auth-tabs">
-      <button class="auth-tab active" id="signinTab" onclick="switchAuth('signin')">Sign In</button>
-      <button class="auth-tab" id="signupTab" onclick="switchAuth('signup')">Create Account</button>
+    <div id="signupForm" style="display:none">
+      <h2>Create Account</h2>
+      <p class="auth-intro">Register to join THAJFRANK LEGAL PORTAL.</p>
+
+      <div id="signupMessage" class="auth-message"></div>
+
+      <form onsubmit="registerUser(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="signupEmail" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label>Create Password</label>
+          <input type="password" id="signupPassword" placeholder="At least 6 characters" minlength="6" required>
+        </div>
+        <button class="btn btn-primary auth-submit" id="signupButton" type="submit">CREATE ACCOUNT</button>
+      </form>
+
+      <div class="auth-switch">
+        Already registered?
+        <button onclick="switchAuth('login')">Sign in</button>
+      </div>
     </div>
-
-    <form class="auth-form active" id="signinForm">
-      <div class="form-group">
-        <label for="signinEmail">Email Address</label>
-        <input id="signinEmail" type="email" placeholder="Enter your email" autocomplete="email" required>
-      </div>
-      <div class="form-group">
-        <label for="signinPassword">Password</label>
-        <input id="signinPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
-      </div>
-      <button class="btn btn-dark auth-submit" type="submit" id="signinSubmit">Sign In to Your Account →</button>
-      <div class="auth-message" id="signinMessage" aria-live="polite"></div>
-    </form>
-
-    <form class="auth-form" id="signupForm">
-      <div class="form-group">
-        <label for="signupName">Full Name</label>
-        <input id="signupName" type="text" placeholder="Enter your full name" autocomplete="name" required>
-      </div>
-      <div class="form-group">
-        <label for="signupEmail">Email Address</label>
-        <input id="signupEmail" type="email" placeholder="Enter your email" autocomplete="email" required>
-      </div>
-      <div class="form-group">
-        <label for="signupPassword">Create Password</label>
-        <input id="signupPassword" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required>
-      </div>
-      <button class="btn btn-dark auth-submit" type="submit" id="signupSubmit">Create My Account →</button>
-      <div class="auth-message" id="signupMessage" aria-live="polite"></div>
-    </form>
-
-    <div class="auth-foot">By creating an account, you agree to use this platform responsibly and lawfully.</div>
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- USER DASHBOARD -->
+
+<section id="dashboard">
+  <div class="dashboard-top">
+    <div class="container dashboard-top-inner">
+      <div>
+        <h2>THAJFRANK LEGAL PORTAL</h2>
+        <p>PERSONAL LEGAL LEARNING DASHBOARD</p>
+      </div>
+      <button class="btn btn-gold" onclick="logoutUser()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">MAIN MENU</div>
+      <nav>
+        <a class="sidebar-link active" href="#dashboardHome">▦ &nbsp; Dashboard</a>
+        <a class="sidebar-link" href="#dashboardResources">§ &nbsp; Legal Resources</a>
+        <a class="sidebar-link" href="#dashboardResources">▤ &nbsp; Case Law</a>
+        <a class="sidebar-link" href="#dashboardResources">✎ &nbsp; Learning Centre</a>
+        <a class="sidebar-link" href="#dashboardResources">? &nbsp; Question Bank</a>
+        <a class="sidebar-link" href="#dashboardResources">AI &nbsp; Legal Assistant</a>
+      </nav>
+
+      <div class="sidebar-label">ACCOUNT</div>
+      <a class="sidebar-link" href="#accountDetails">♙ &nbsp; My Profile</a>
+    </aside>
+
+    <main class="dashboard-main" id="dashboardHome">
+      <div class="welcome-panel">
+        <small>PERSONAL DASHBOARD</small>
+        <h1>Welcome, <span id="welcomeName">User</span></h1>
+        <p>Your legal research and learning environment starts here.</p>
+      </div>
+
+      <h2 class="dashboard-section-title" id="dashboardResources">Explore Your Portal</h2>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <div class="feature-icon">§</div>
+          <h3>Tanzanian Laws</h3>
+          <p>Access the planned legislation and statutory materials library.</p>
+          <span class="status">Coming soon</span>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="feature-icon">▤</div>
+          <h3>Case Law Library</h3>
+          <p>Explore the planned collection of judicial decisions.</p>
+          <span class="status">Coming soon</span>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="feature-icon">✎</div>
+          <h3>Learning Centre</h3>
+          <p>Legal notes, learning materials and academic resources.</p>
+          <span class="status">Coming soon</span>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="feature-icon">?</div>
+          <h3>Question Bank</h3>
+          <p>Legal revision and practice questions.</p>
+          <span class="status">Coming soon</span>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="feature-icon">AI</div>
+          <h3>AI Legal Assistant</h3>
+          <p>AI-supported legal research and learning assistance.</p>
+          <span class="status">Coming soon</span>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="feature-icon">⌕</div>
+          <h3>Research Workspace</h3>
+          <p>A dedicated workspace for organising legal research.</p>
+          <span class="status">Coming soon</span>
+        </div>
+      </div>
+
+      <div class="profile-panel" id="accountDetails">
+        <h3>Account Information</h3>
+        <p><strong>Full Name:</strong> <span id="profileName">—</span></p>
+        <p><strong>Email:</strong> <span id="profileEmail">—</span></p>
+        <p><strong>Account Status:</strong> Registered</p>
+      </div>
+
+      <div class="dashboard-notice">
+        Please note: Some portal sections are still under development.
+        Legal materials and research tools will be introduced as they become available.
+        Always verify legal information against authoritative sources.
+      </div>
+    </main>
+  </div>
+</section>
+
 <script>
-/* SUPABASE CONNECTION */
+/* SUPABASE CONFIGURATION */
+
 const SUPABASE_URL = "https://zpdbjwasjaitouipsyfx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Ms3LVjsAEnYt38rbImEBng_hMyp5qCZ";
 
@@ -611,198 +1129,205 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-/* NAVIGATION */
-const mobileMenu = document.getElementById("mobileMenu");
-const navLinks = document.getElementById("navLinks");
-
-mobileMenu.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-  mobileMenu.textContent = navLinks.classList.contains("open") ? "×" : "☰";
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    mobileMenu.textContent = "☰";
-  });
-});
+let currentUser = null;
 
 /* AUTH MODAL */
-function openAuth(mode) {
+
+function openAuth(type) {
   document.getElementById("authModal").classList.add("active");
-  document.body.style.overflow = "hidden";
-  switchAuth(mode);
+  switchAuth(type);
 }
 
 function closeAuth() {
   document.getElementById("authModal").classList.remove("active");
-  document.body.style.overflow = "";
 }
 
-function switchAuth(mode) {
-  const signin = mode === "signin";
-  document.getElementById("signinTab").classList.toggle("active", signin);
-  document.getElementById("signupTab").classList.toggle("active", !signin);
-  document.getElementById("signinForm").classList.toggle("active", signin);
-  document.getElementById("signupForm").classList.toggle("active", !signin);
-  document.getElementById("authTitle").textContent = signin ? "Welcome Back." : "Create Your Account.";
+function switchAuth(type) {
+  document.getElementById("loginForm").style.display =
+    type === "login" ? "block" : "none";
+
+  document.getElementById("signupForm").style.display =
+    type === "signup" ? "block" : "none";
+
   clearMessages();
 }
 
-document.getElementById("authModal").addEventListener("click", event => {
-  if (event.target.id === "authModal") closeAuth();
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeAuth();
-});
-
-function showMessage(id, message, type) {
-  const element = document.getElementById(id);
-  element.textContent = message;
-  element.className = "auth-message " + (type || "");
-}
-
 function clearMessages() {
-  ["signinMessage","signupMessage"].forEach(id => {
-    showMessage(id, "", "");
+  ["loginMessage", "signupMessage"].forEach(id => {
+    const el = document.getElementById(id);
+    el.className = "auth-message";
+    el.textContent = "";
   });
 }
 
-/* SIGN UP */
-document.getElementById("signupForm").addEventListener("submit", async event => {
+function showMessage(id, message, type) {
+  const el = document.getElementById(id);
+  el.textContent = message;
+  el.className = "auth-message " + type;
+}
+
+/* REGISTRATION */
+
+async function registerUser(event) {
   event.preventDefault();
 
-  const button = document.getElementById("signupSubmit");
-  const name = document.getElementById("signupName").value.trim();
+  const button = document.getElementById("signupButton");
+  const fullName = document.getElementById("signupName").value.trim();
   const email = document.getElementById("signupEmail").value.trim();
   const password = document.getElementById("signupPassword").value;
 
   button.disabled = true;
-  button.textContent = "Creating account...";
+  button.textContent = "CREATING ACCOUNT...";
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { full_name: name },
-      emailRedirectTo: window.location.origin
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          full_name: fullName
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session && data.user) {
+      currentUser = data.user;
+      showDashboard(data.user);
+      closeAuth();
+    } else {
+      showMessage(
+        "signupMessage",
+        "Registration received. Please check your email for a confirmation link, then sign in.",
+        "success"
+      );
     }
-  });
 
-  button.disabled = false;
-  button.textContent = "Create My Account →";
-
-  if (error) {
+  } catch (error) {
     showMessage("signupMessage", error.message, "error");
-    return;
+  } finally {
+    button.disabled = false;
+    button.textContent = "CREATE ACCOUNT";
   }
+}
 
-  if (data.session) {
-    showMessage("signupMessage", "Account created successfully. Welcome!", "success");
-    setTimeout(() => closeAuth(), 900);
-  } else {
-    showMessage("signupMessage", "Account created. Please check your email and confirm your address before signing in.", "success");
-  }
-});
+/* LOGIN */
 
-/* SIGN IN */
-document.getElementById("signinForm").addEventListener("submit", async event => {
+async function loginUser(event) {
   event.preventDefault();
 
-  const button = document.getElementById("signinSubmit");
-  const email = document.getElementById("signinEmail").value.trim();
-  const password = document.getElementById("signinPassword").value;
+  const button = document.getElementById("loginButton");
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
   button.disabled = true;
-  button.textContent = "Signing in...";
+  button.textContent = "SIGNING IN...";
 
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
 
-  button.disabled = false;
-  button.textContent = "Sign In to Your Account →";
+    if (error) throw error;
 
-  if (error) {
-    showMessage("signinMessage", error.message, "error");
-    return;
+    currentUser = data.user;
+    showDashboard(data.user);
+    closeAuth();
+
+  } catch (error) {
+    showMessage("loginMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "SIGN IN";
   }
-
-  closeAuth();
-  showDashboard();
-});
+}
 
 /* DASHBOARD */
+
 function showDashboard(user) {
-  document.getElementById("publicContent").style.display = "none";
+  if (!user) return;
+
+  currentUser = user;
+
+  const fullName =
+    user.user_metadata?.full_name ||
+    user.email?.split("@")[0] ||
+    "User";
+
+  document.getElementById("publicSite").style.display = "none";
   document.getElementById("dashboard").style.display = "block";
-  document.getElementById("guestActions").style.display = "none";
-  document.getElementById("userActions").style.display = "flex";
 
-  const currentUser = user;
-  if (currentUser) {
-    const name = currentUser.user_metadata?.full_name || currentUser.email.split("@")[0];
-    document.getElementById("userName").textContent = name;
-    document.getElementById("accountEmail").textContent = currentUser.email;
-  }
-  window.scrollTo({top:0,behavior:"smooth"});
+  document.getElementById("welcomeName").textContent = fullName;
+  document.getElementById("profileName").textContent = fullName;
+  document.getElementById("profileEmail").textContent = user.email || "—";
+
+  window.scrollTo(0, 0);
 }
 
-function showHome() {
-  document.getElementById("dashboard").style.display = "none";
-  document.getElementById("publicContent").style.display = "block";
-  window.scrollTo({top:0,behavior:"smooth"});
-}
+/* LOGOUT */
 
-async function logout() {
+async function logoutUser() {
   const { error } = await supabaseClient.auth.signOut();
+
   if (error) {
     alert("Unable to sign out: " + error.message);
     return;
   }
 
-  document.getElementById("userActions").style.display = "none";
-  document.getElementById("guestActions").style.display = "flex";
-  showHome();
+  currentUser = null;
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("publicSite").style.display = "block";
+
+  window.scrollTo(0, 0);
+}
+
+/* PROTECTED LINKS */
+
+function requireLogin(event) {
+  event.preventDefault();
+
+  if (currentUser) {
+    alert("This section is still under development. It will be available in a future update.");
+  } else {
+    openAuth("login");
+  }
 }
 
 /* RESTORE EXISTING SESSION */
-async function checkSession() {
+
+async function restoreSession() {
   const { data, error } = await supabaseClient.auth.getSession();
-  if (!error && data.session) {
+
+  if (!error && data.session?.user) {
     showDashboard(data.session.user);
   }
 }
 
+/* AUTH STATE CHANGES */
+
 supabaseClient.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_IN" && session) {
-    showDashboard(session.user);
-  }
-
   if (event === "SIGNED_OUT") {
-    document.getElementById("userActions").style.display = "none";
-    document.getElementById("guestActions").style.display = "flex";
-    showHome();
+    currentUser = null;
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("publicSite").style.display = "block";
+  }
+
+  if (event === "SIGNED_IN" && session?.user) {
+    currentUser = session.user;
   }
 });
 
-checkSession();
+/* CLOSE MODAL WHEN CLICKING OUTSIDE */
 
-/* SCROLL REVEAL ANIMATIONS */
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, {threshold:0.12});
-
-document.querySelectorAll(".reveal").forEach(element => {
-  revealObserver.observe(element);
+document.getElementById("authModal").addEventListener("click", function(event) {
+  if (event.target === this) closeAuth();
 });
+
+/* INITIALISE */
+
+restoreSession();
 </script>
 
 </body>
