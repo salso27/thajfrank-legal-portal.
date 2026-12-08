@@ -2,89 +2,808 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="THAJFRANK LEGAL PORTAL - Your Digital Gateway to Legal Knowledge">
-  <title>THAJFRANK LEGAL PORTAL</title>
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:Arial,sans-serif;background:#f7f7f5;color:#172033}
-    header{background:#101d35;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-    .logo{font-size:21px;font-weight:bold;letter-spacing:1px}
-    .logo span{color:#d5ad63}
-    nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
-    .hero{background:linear-gradient(120deg,#101d35,#253d60);color:white;padding:90px 8%;min-height:440px;display:flex;align-items:center}
-    .hero-content{max-width:720px}
-    .tag{color:#e4c27e;font-size:13px;letter-spacing:3px;margin-bottom:22px}
-    h1{font-size:clamp(36px,6vw,62px);line-height:1.12;margin-bottom:22px}
-    .hero p{font-size:17px;line-height:1.8;color:#e1e6ef;max-width:620px}
-    .actions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-    .btn{padding:14px 23px;border-radius:5px;text-decoration:none;font-weight:bold;display:inline-block}
-    .primary{background:#d5ad63;color:#101d35}
-    .secondary{border:1px solid white;color:white}
-    section{padding:65px 8%}
-    .heading{text-align:center;margin-bottom:35px}
-    .heading h2{font-size:30px;margin-bottom:10px}
-    .heading p{color:#687386}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-    .item{background:white;padding:27px;border:1px solid #e5e7eb;border-radius:9px}
-    .item h3{margin-bottom:12px;color:#142744}
-    .item p{color:#697386;line-height:1.7;font-size:14px}
-    .item .symbol{font-size:28px;margin-bottom:17px}
-    .about{background:#eef0f3;text-align:center}
-    .about p{max-width:760px;margin:15px auto;line-height:1.8;color:#5d6879}
-    footer{background:#101d35;color:#cbd2df;padding:30px 8%;text-align:center;font-size:13px;line-height:2}
-    @media(max-width:600px){header{align-items:flex-start}nav a{margin:0 12px 0 0}.hero{padding:65px 7%}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b2d">
+<meta name="description" content="THAJFRANK LEGAL PORTAL - A modern digital gateway to legal knowledge, research and technology.">
+<title>THAJFRANK LEGAL PORTAL | Legal Knowledge Reimagined</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#101b2d;
+  --navy2:#172943;
+  --gold:#d7b477;
+  --gold-light:#f0d9a9;
+  --white:#ffffff;
+  --paper:#f7f7f4;
+  --muted:#7c8795;
+  --line:#e8e9e8;
+  --shadow:0 18px 55px rgba(16,27,45,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--paper);
+  color:var(--navy);
+  overflow-x:hidden;
+}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--gold);color:var(--navy)}
+
+/* NAVIGATION */
+header{
+  height:82px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  background:rgba(16,27,45,.97);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  backdrop-filter:blur(14px);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:max-content}
+.brand-mark{
+  width:39px;height:39px;border:1px solid var(--gold);
+  display:grid;place-items:center;color:var(--gold);
+  font-family:'Playfair Display',serif;font-size:23px;
+}
+.brand-name{font-size:14px;font-weight:700;letter-spacing:1.4px}
+.brand-name span{display:block;color:var(--gold);font-size:10px;letter-spacing:3px;margin-top:4px}
+.nav-links{display:flex;align-items:center;gap:31px}
+.nav-links a{
+  color:#d9dfe8;font-size:13px;transition:.25s;position:relative;
+}
+.nav-links a:after{
+  content:"";position:absolute;bottom:-9px;left:0;width:0;height:2px;
+  background:var(--gold);transition:.25s;
+}
+.nav-links a:hover{color:var(--gold-light)}
+.nav-links a:hover:after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.btn{
+  border:0;display:inline-flex;justify-content:center;align-items:center;
+  gap:9px;padding:13px 21px;border-radius:4px;font-size:12px;
+  font-weight:700;letter-spacing:.3px;transition:.28s;
+}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 9px 22px #d7b47735}
+.btn-outline{border:1px solid #687487;color:white;background:transparent}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-dark{background:var(--navy);color:white}
+.btn-dark:hover{background:#243b5c;transform:translateY(-2px)}
+.mobile-menu{display:none;background:none;border:0;color:white;font-size:25px}
+
+/* HERO */
+.hero{
+  min-height:620px;
+  background:
+    radial-gradient(ellipse at 80% 20%,rgba(215,180,119,.15),transparent 38%),
+    linear-gradient(112deg,#101b2d 0%,#172943 65%,#213650 100%);
+  color:white;padding:100px 8% 95px;
+  display:flex;align-items:center;position:relative;overflow:hidden;
+}
+.hero:before{
+  content:"§";position:absolute;right:8%;top:5%;
+  font-family:'Playfair Display',serif;font-size:430px;
+  color:rgba(255,255,255,.025);line-height:1;pointer-events:none;
+}
+.hero-content{max-width:760px;position:relative;z-index:2;animation:rise .9s ease both}
+.eyebrow{
+  color:var(--gold);font-size:11px;letter-spacing:4px;
+  text-transform:uppercase;margin-bottom:27px;font-weight:700;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(43px,6.5vw,76px);
+  line-height:1.08;font-weight:500;letter-spacing:-1.8px;
+  max-width:800px;margin-bottom:26px;
+}
+.hero h1 span{color:var(--gold)}
+.hero-description{
+  color:#c5cfdb;font-size:16px;line-height:1.9;
+  max-width:610px;
+}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:36px}
+.hero-note{
+  margin-top:65px;display:flex;align-items:center;gap:15px;
+  color:#aeb9c8;font-size:11px;letter-spacing:1px;
+}
+.hero-note:before{content:"";width:43px;height:1px;background:var(--gold)}
+
+/* TRUST STRIP */
+.trust-strip{
+  background:#fff;display:grid;grid-template-columns:repeat(3,1fr);
+  padding:25px 8%;border-bottom:1px solid var(--line);
+}
+.trust-item{text-align:center;border-right:1px solid var(--line)}
+.trust-item:last-child{border:0}
+.trust-item strong{font-family:'Playfair Display',serif;font-size:19px;font-weight:600}
+.trust-item span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+
+/* SECTIONS */
+.section{padding:90px 8%}
+.section-heading{text-align:center;max-width:650px;margin:0 auto 48px}
+.section-label{color:#a47b3f;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.section-heading h2{
+  font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,43px);
+  font-weight:600;margin:13px 0;
+}
+.section-heading p{color:var(--muted);font-size:14px;line-height:1.8}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:19px;
+}
+.service-card{
+  background:white;border:1px solid var(--line);padding:30px 27px;
+  min-height:220px;position:relative;overflow:hidden;
+  transition:.35s;border-radius:5px;
+}
+.service-card:before{
+  content:"";position:absolute;left:0;top:0;width:0;height:3px;
+  background:var(--gold);transition:.35s;
+}
+.service-card:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:#e0d3b9}
+.service-card:hover:before{width:100%}
+.service-icon{
+  width:45px;height:45px;display:grid;place-items:center;
+  background:#f5f1e9;color:#9c773d;font-size:21px;margin-bottom:23px;
+  border-radius:4px;
+}
+.service-card h3{font-size:16px;margin-bottom:11px}
+.service-card p{font-size:12px;line-height:1.8;color:var(--muted)}
+.card-number{position:absolute;right:22px;top:22px;color:#d9dce0;font-size:11px}
+
+/* FEATURE */
+.feature{
+  background:#101b2d;color:white;padding:80px 8%;
+  display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center;
+}
+.feature-copy .section-label{color:var(--gold)}
+.feature-copy h2{
+  font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,46px);
+  line-height:1.2;margin:18px 0;
+}
+.feature-copy p{font-size:14px;color:#bdc7d4;line-height:1.9}
+.feature-points{margin-top:27px;display:grid;gap:15px}
+.feature-point{display:flex;align-items:center;gap:13px;color:#e2e6ed;font-size:13px}
+.check{color:var(--gold);font-size:17px}
+.feature-panel{
+  border:1px solid #40516a;background:linear-gradient(145deg,#1b2c45,#142238);
+  padding:34px;border-radius:6px;box-shadow:0 25px 70px #0003;
+}
+.panel-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18;padding-bottom:19px}
+.panel-top strong{font-size:13px;letter-spacing:1px}
+.panel-status{font-size:10px;color:var(--gold);border:1px solid #d7b47755;padding:6px 10px}
+.panel-content{padding-top:25px}
+.panel-line{height:8px;background:#ffffff12;border-radius:10px;margin:14px 0}
+.panel-line.short{width:55%}
+.panel-line.medium{width:78%}
+.panel-boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:27px}
+.panel-box{padding:17px;background:#ffffff09;border:1px solid #ffffff13}
+.panel-box span{font-size:22px;color:var(--gold)}
+.panel-box p{font-size:10px;color:#b9c4d2;margin-top:9px}
+
+/* ABOUT */
+.about{background:#f0f1ef;text-align:center}
+.about-inner{max-width:790px;margin:auto}
+.about h2{font-family:'Playfair Display',serif;font-size:39px;margin:14px 0}
+.about p{color:#697486;font-size:14px;line-height:2}
+
+/* CTA */
+.cta{padding:75px 8%;text-align:center;background:#fff}
+.cta h2{font-family:'Playfair Display',serif;font-size:36px;margin-bottom:13px}
+.cta p{font-size:13px;color:var(--muted);margin-bottom:25px}
+
+/* FOOTER */
+footer{background:#0b1423;color:#b9c3d0;padding:48px 8% 25px}
+.footer-main{display:grid;grid-template-columns:2fr 1fr 1fr;gap:45px;padding-bottom:38px}
+.footer-about p{max-width:370px;font-size:12px;line-height:1.9;color:#929eae;margin-top:17px}
+.footer-column h4{color:white;font-size:12px;margin-bottom:17px}
+.footer-column a{display:block;font-size:11px;color:#9eabba;margin:12px 0;transition:.2s}
+.footer-column a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid #ffffff18;padding-top:20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:10px;color:#8995a5}
+
+/* AUTH MODAL */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(5,12,22,.76);
+  backdrop-filter:blur(9px);z-index:300;display:none;
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-backdrop.active{display:flex;animation:fade .25s ease}
+.auth-modal{
+  background:#fff;width:100%;max-width:440px;border-radius:8px;
+  padding:37px;position:relative;box-shadow:0 30px 100px #0005;
+  animation:modalIn .35s ease;
+}
+.close-modal{
+  position:absolute;right:18px;top:16px;border:0;background:none;
+  font-size:25px;color:#8490a0;
+}
+.auth-brand{text-align:center;margin-bottom:25px}
+.auth-brand .brand-mark{margin:0 auto 12px;background:var(--navy);width:43px;height:43px}
+.auth-brand h2{font-family:'Playfair Display',serif;font-size:25px}
+.auth-brand p{font-size:11px;color:var(--muted);margin-top:7px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#f1f2f3;padding:4px;border-radius:5px;margin-bottom:24px}
+.auth-tab{padding:11px;border:0;background:transparent;font-size:12px;color:#748092;border-radius:4px}
+.auth-tab.active{background:white;color:var(--navy);font-weight:700;box-shadow:0 2px 8px #0000000c}
+.auth-form{display:none}
+.auth-form.active{display:block;animation:fade .25s ease}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:11px;font-weight:700;margin-bottom:8px;color:#38465a}
+.form-group input{
+  width:100%;height:46px;border:1px solid #dfe3e7;border-radius:4px;
+  padding:0 13px;font-size:13px;outline:none;transition:.2s;background:#fff;
+}
+.form-group input:focus{border-color:#b18b50;box-shadow:0 0 0 3px #d7b47720}
+.auth-submit{width:100%;margin-top:7px;height:47px}
+.auth-message{font-size:12px;line-height:1.6;margin-top:15px;text-align:center;min-height:18px}
+.auth-message.error{color:#c0392b}
+.auth-message.success{color:#28784b}
+.auth-foot{text-align:center;font-size:10px;color:#929baa;margin-top:20px;line-height:1.7}
+
+/* DASHBOARD */
+#dashboard{display:none;min-height:75vh;padding:65px 8%}
+.dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:35px}
+.dashboard-head h1{font-family:'Playfair Display',serif;font-size:36px}
+.dashboard-head p{font-size:13px;color:var(--muted);margin-top:8px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dash-card{background:white;border:1px solid var(--line);padding:25px;border-radius:5px}
+.dash-card span{font-size:23px;color:#a47b3f}
+.dash-card h3{font-size:15px;margin:17px 0 8px}
+.dash-card p{font-size:12px;color:var(--muted);line-height:1.7}
+.coming{font-size:9px;color:#9b783f;letter-spacing:1px;margin-top:16px;display:inline-block}
+
+/* ANIMATIONS */
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-links{gap:16px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .feature{gap:35px}
+}
+@media(max-width:650px){
+  header{height:70px;padding:0 5%}
+  .brand-name{font-size:12px}
+  .brand-mark{width:34px;height:34px}
+  .mobile-menu{display:block}
+  .nav-links{
+    display:none;position:absolute;top:70px;left:0;width:100%;
+    background:#101b2d;padding:25px 7%;flex-direction:column;
+    align-items:flex-start;border-top:1px solid #ffffff15;
+  }
+  .nav-links.open{display:flex}
+  .nav-actions .btn{padding:10px 12px;font-size:10px}
+  .hero{min-height:570px;padding:75px 7%}
+  .hero h1{letter-spacing:-1px}
+  .hero-description{font-size:14px}
+  .trust-strip{padding:22px 4%}
+  .trust-item strong{font-size:15px}
+  .trust-item span{font-size:9px}
+  .section{padding:70px 6%}
+  .services-grid{grid-template-columns:1fr}
+  .service-card{min-height:190px}
+  .feature{grid-template-columns:1fr;padding:70px 7%}
+  .feature-panel{padding:24px}
+  .about h2{font-size:31px}
+  .footer-main{grid-template-columns:1fr;gap:25px}
+  .dashboard-grid{grid-template-columns:1fr}
+  #dashboard{padding:45px 6%}
+  .auth-modal{padding:30px 23px}
+  .cta h2{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
+
 <body>
+
 <header>
-  <div class="logo">THAJFRANK <span>LEGAL PORTAL</span></div>
-  <nav>
+  <a href="#home" class="brand">
+    <div class="brand-mark">T</div>
+    <div class="brand-name">THAJFRANK<span>LEGAL PORTAL</span></div>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
     <a href="#home">Home</a>
-    <a href="#services">Services</a>
+    <a href="#services">Explore</a>
+    <a href="#innovation">Innovation</a>
     <a href="#about">About</a>
   </nav>
+
+  <div class="nav-actions" id="guestActions">
+    <button class="btn btn-outline" onclick="openAuth('signin')">Sign In</button>
+    <button class="btn btn-gold" onclick="openAuth('signup')">Get Started ↗</button>
+  </div>
+
+  <div class="nav-actions" id="userActions" style="display:none">
+    <button class="btn btn-outline" onclick="showDashboard()">My Dashboard</button>
+    <button class="btn btn-gold" onclick="logout()">Sign Out</button>
+  </div>
+
+  <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
 </header>
 
-<main>
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <div class="tag">LAW • TECHNOLOGY • KNOWLEDGE</div>
-      <h1>Your Digital Gateway to Legal Knowledge.</h1>
-      <p>Explore legal knowledge, access learning resources, discover Tanzanian laws and case law, and embrace the future of legal technology.</p>
-      <div class="actions">
-        <a href="#services" class="btn primary">Explore Portal</a>
-        <a href="#about" class="btn secondary">Learn More</a>
+<main id="publicContent">
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">Law · Technology · Knowledge</div>
+    <h1>Where Legal Knowledge Meets <span>Innovation.</span></h1>
+    <p class="hero-description">
+      Discover a smarter way to explore the law. Access legal learning resources,
+      understand Tanzanian legislation, explore judicial decisions and experience
+      the possibilities of modern legal technology.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-gold" onclick="openAuth('signup')">Create Your Account ↗</button>
+      <a href="#services" class="btn btn-outline">Explore the Platform</a>
+    </div>
+    <div class="hero-note">A NEW PERSPECTIVE ON LEGAL KNOWLEDGE</div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="trust-item"><strong>Legal Research</strong><span>Explore legal information</span></div>
+  <div class="trust-item"><strong>Legal Education</strong><span>Learn and develop</span></div>
+  <div class="trust-item"><strong>Digital Innovation</strong><span>Technology for law</span></div>
+</div>
+
+<section class="section" id="services">
+  <div class="section-heading reveal">
+    <div class="section-label">Discover the platform</div>
+    <h2>Everything Begins With Knowledge.</h2>
+    <p>A growing collection of digital legal resources designed to support learning, research and professional development.</p>
+  </div>
+
+  <div class="services-grid">
+    <article class="service-card reveal">
+      <span class="card-number">01</span>
+      <div class="service-icon">⚖</div>
+      <h3>Tanzanian Laws</h3>
+      <p>Explore legislation, legal provisions and statutory materials relevant to the Tanzanian legal system.</p>
+    </article>
+    <article class="service-card reveal">
+      <span class="card-number">02</span>
+      <div class="service-icon">▤</div>
+      <h3>Learning Centre</h3>
+      <p>Discover educational resources, study materials and structured learning support for law students.</p>
+    </article>
+    <article class="service-card reveal">
+      <span class="card-number">03</span>
+      <div class="service-icon">⚖</div>
+      <h3>Case Law Library</h3>
+      <p>Explore judicial decisions and develop a deeper understanding of legal reasoning and principles.</p>
+    </article>
+    <article class="service-card reveal">
+      <span class="card-number">04</span>
+      <div class="service-icon">✎</div>
+      <h3>Question Bank</h3>
+      <p>Prepare for assessments through legal questions, revision exercises and academic practice.</p>
+    </article>
+    <article class="service-card reveal">
+      <span class="card-number">05</span>
+      <div class="service-icon">✧</div>
+      <h3>AI Legal Assistant</h3>
+      <p>A planned AI-powered research companion to support legal learning and information discovery.</p>
+    </article>
+    <article class="service-card reveal">
+      <span class="card-number">06</span>
+      <div class="service-icon">文</div>
+      <h3>Bilingual Experience</h3>
+      <p>Bringing legal knowledge closer to users through English and Kiswahili language support.</p>
+    </article>
+  </div>
+</section>
+
+<section class="feature" id="innovation">
+  <div class="feature-copy reveal">
+    <div class="section-label">The next generation of legal learning</div>
+    <h2>Making Legal Knowledge More Accessible.</h2>
+    <p>
+      Legal knowledge should be easier to discover, understand and use.
+      THAJFRANK LEGAL PORTAL is being developed to bring learning resources,
+      legal research and digital innovation into one accessible environment.
+    </p>
+    <div class="feature-points">
+      <div class="feature-point"><span class="check">✦</span> A focused legal learning environment</div>
+      <div class="feature-point"><span class="check">✦</span> A growing collection of research resources</div>
+      <div class="feature-point"><span class="check">✦</span> A modern and accessible digital experience</div>
+    </div>
+  </div>
+
+  <div class="feature-panel reveal">
+    <div class="panel-top">
+      <strong>LEGAL KNOWLEDGE HUB</strong>
+      <span class="panel-status">PLATFORM PREVIEW</span>
+    </div>
+    <div class="panel-content">
+      <div class="panel-line medium"></div>
+      <div class="panel-line"></div>
+      <div class="panel-line short"></div>
+      <div class="panel-boxes">
+        <div class="panel-box"><span>⚖</span><p>Legal Research</p></div>
+        <div class="panel-box"><span>▤</span><p>Learning Resources</p></div>
+        <div class="panel-box"><span>✧</span><p>Digital Innovation</p></div>
+        <div class="panel-box"><span>文</span><p>Language Access</p></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="services">
-    <div class="heading">
-      <h2>Explore Our Platform</h2>
-      <p>Legal knowledge and digital resources in one place.</p>
-    </div>
-    <div class="grid">
-      <div class="item"><div class="symbol">⚖️</div><h3>Tanzanian Laws</h3><p>Access and explore legislation and legal provisions of Tanzania.</p></div>
-      <div class="item"><div class="symbol">📚</div><h3>Learning Centre</h3><p>Learning materials and resources for law students and legal researchers.</p></div>
-      <div class="item"><div class="symbol">🏛️</div><h3>Case Law</h3><p>Explore judicial decisions and understand legal principles.</p></div>
-      <div class="item"><div class="symbol">📝</div><h3>Question Bank</h3><p>Practice legal questions and prepare for academic assessments.</p></div>
-      <div class="item"><div class="symbol">🤖</div><h3>AI Legal Assistant</h3><p>A future AI-powered assistant for legal learning and research.</p></div>
-      <div class="item"><div class="symbol">🌍</div><h3>English & Kiswahili</h3><p>A platform designed to make legal knowledge accessible in two languages.</p></div>
-    </div>
-  </section>
+<section class="section about" id="about">
+  <div class="about-inner reveal">
+    <div class="section-label">Our vision</div>
+    <h2>About THAJFRANK LEGAL PORTAL</h2>
+    <p>
+      THAJFRANK LEGAL PORTAL is a legal technology initiative focused on
+      connecting law, education and technology. Our vision is to make legal
+      knowledge and research resources more accessible through a modern,
+      user-centred digital platform.
+    </p>
+  </div>
+</section>
 
-  <section class="about" id="about">
-    <div class="heading"><h2>About THAJFRANK LEGAL PORTAL</h2></div>
-    <p>THAJFRANK LEGAL PORTAL is a digital legal technology initiative designed to make legal information, learning resources and research tools more accessible. Our vision is to connect law, education and technology through one modern platform.</p>
-  </section>
+<section class="cta">
+  <div class="section-label">Your legal learning journey starts here</div>
+  <h2>Be Part of the Experience.</h2>
+  <p>Create an account and join the growing THAJFRANK LEGAL PORTAL community.</p>
+  <button class="btn btn-dark" onclick="openAuth('signup')">Join the Portal ↗</button>
+</section>
+
 </main>
 
+<!-- USER DASHBOARD -->
+<section id="dashboard">
+  <div class="dashboard-head">
+    <div>
+      <div class="section-label">Personal workspace</div>
+      <h1>Welcome, <span id="userName">Member</span>.</h1>
+      <p>Your personal THAJFRANK LEGAL PORTAL workspace.</p>
+    </div>
+    <button class="btn btn-dark" onclick="showHome()">← Back to Home</button>
+  </div>
+
+  <div class="dashboard-grid">
+    <article class="dash-card">
+      <span>⚖</span>
+      <h3>Tanzanian Laws</h3>
+      <p>Explore legislation and legal provisions.</p>
+      <small class="coming">CONTENT COMING SOON</small>
+    </article>
+    <article class="dash-card">
+      <span>▤</span>
+      <h3>Learning Centre</h3>
+      <p>Access learning materials and study resources.</p>
+      <small class="coming">CONTENT COMING SOON</small>
+    </article>
+    <article class="dash-card">
+      <span>⚖</span>
+      <h3>Case Law Library</h3>
+      <p>Discover judicial decisions and legal principles.</p>
+      <small class="coming">CONTENT COMING SOON</small>
+    </article>
+    <article class="dash-card">
+      <span>✎</span>
+      <h3>Question Bank</h3>
+      <p>Practice legal questions and revision exercises.</p>
+      <small class="coming">CONTENT COMING SOON</small>
+    </article>
+    <article class="dash-card">
+      <span>✧</span>
+      <h3>AI Legal Assistant</h3>
+      <p>AI-assisted legal learning and research.</p>
+      <small class="coming">IN DEVELOPMENT</small>
+    </article>
+    <article class="dash-card">
+      <span>◎</span>
+      <h3>My Account</h3>
+      <p id="accountEmail">Your registered account information.</p>
+      <small class="coming">ACCOUNT ACTIVE</small>
+    </article>
+  </div>
+</section>
+
 <footer>
-  <strong>THAJFRANK LEGAL PORTAL</strong><br>
-  Your Digital Gateway to Legal Knowledge.<br>
-  © 2026 THAJFRANK LEGAL TECH. All rights reserved.
+  <div class="footer-main">
+    <div class="footer-about">
+      <a href="#home" class="brand">
+        <div class="brand-mark">T</div>
+        <div class="brand-name">THAJFRANK<span>LEGAL PORTAL</span></div>
+      </a>
+      <p>Your digital gateway to legal knowledge. Connecting law, education and technology through one modern platform.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Explore</h4>
+      <a href="#services">Our Platform</a>
+      <a href="#innovation">Innovation</a>
+      <a href="#about">About Us</a>
+    </div>
+    <div class="footer-column">
+      <h4>Your Account</h4>
+      <a href="#" onclick="openAuth('signin');return false">Sign In</a>
+      <a href="#" onclick="openAuth('signup');return false">Create Account</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 THAJFRANK LEGAL TECH. All rights reserved.</span>
+    <span>LAW · TECHNOLOGY · KNOWLEDGE</span>
+  </div>
 </footer>
+
+<!-- AUTHENTICATION MODAL -->
+<div class="modal-backdrop" id="authModal">
+  <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="close-modal" onclick="closeAuth()" aria-label="Close">×</button>
+
+    <div class="auth-brand">
+      <div class="brand-mark">T</div>
+      <h2 id="authTitle">Welcome Back.</h2>
+      <p>Access your THAJFRANK LEGAL PORTAL account.</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="signinTab" onclick="switchAuth('signin')">Sign In</button>
+      <button class="auth-tab" id="signupTab" onclick="switchAuth('signup')">Create Account</button>
+    </div>
+
+    <form class="auth-form active" id="signinForm">
+      <div class="form-group">
+        <label for="signinEmail">Email Address</label>
+        <input id="signinEmail" type="email" placeholder="Enter your email" autocomplete="email" required>
+      </div>
+      <div class="form-group">
+        <label for="signinPassword">Password</label>
+        <input id="signinPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-dark auth-submit" type="submit" id="signinSubmit">Sign In to Your Account →</button>
+      <div class="auth-message" id="signinMessage" aria-live="polite"></div>
+    </form>
+
+    <form class="auth-form" id="signupForm">
+      <div class="form-group">
+        <label for="signupName">Full Name</label>
+        <input id="signupName" type="text" placeholder="Enter your full name" autocomplete="name" required>
+      </div>
+      <div class="form-group">
+        <label for="signupEmail">Email Address</label>
+        <input id="signupEmail" type="email" placeholder="Enter your email" autocomplete="email" required>
+      </div>
+      <div class="form-group">
+        <label for="signupPassword">Create Password</label>
+        <input id="signupPassword" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required>
+      </div>
+      <button class="btn btn-dark auth-submit" type="submit" id="signupSubmit">Create My Account →</button>
+      <div class="auth-message" id="signupMessage" aria-live="polite"></div>
+    </form>
+
+    <div class="auth-foot">By creating an account, you agree to use this platform responsibly and lawfully.</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* SUPABASE CONNECTION */
+const SUPABASE_URL = "https://zpdbjwasjaitouipsyfx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Ms3LVjsAEnYt38rbImEBng_hMyp5qCZ";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* NAVIGATION */
+const mobileMenu = document.getElementById("mobileMenu");
+const navLinks = document.getElementById("navLinks");
+
+mobileMenu.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  mobileMenu.textContent = navLinks.classList.contains("open") ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    mobileMenu.textContent = "☰";
+  });
+});
+
+/* AUTH MODAL */
+function openAuth(mode) {
+  document.getElementById("authModal").classList.add("active");
+  document.body.style.overflow = "hidden";
+  switchAuth(mode);
+}
+
+function closeAuth() {
+  document.getElementById("authModal").classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+function switchAuth(mode) {
+  const signin = mode === "signin";
+  document.getElementById("signinTab").classList.toggle("active", signin);
+  document.getElementById("signupTab").classList.toggle("active", !signin);
+  document.getElementById("signinForm").classList.toggle("active", signin);
+  document.getElementById("signupForm").classList.toggle("active", !signin);
+  document.getElementById("authTitle").textContent = signin ? "Welcome Back." : "Create Your Account.";
+  clearMessages();
+}
+
+document.getElementById("authModal").addEventListener("click", event => {
+  if (event.target.id === "authModal") closeAuth();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeAuth();
+});
+
+function showMessage(id, message, type) {
+  const element = document.getElementById(id);
+  element.textContent = message;
+  element.className = "auth-message " + (type || "");
+}
+
+function clearMessages() {
+  ["signinMessage","signupMessage"].forEach(id => {
+    showMessage(id, "", "");
+  });
+}
+
+/* SIGN UP */
+document.getElementById("signupForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("signupSubmit");
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+
+  button.disabled = true;
+  button.textContent = "Creating account...";
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name: name },
+      emailRedirectTo: window.location.origin
+    }
+  });
+
+  button.disabled = false;
+  button.textContent = "Create My Account →";
+
+  if (error) {
+    showMessage("signupMessage", error.message, "error");
+    return;
+  }
+
+  if (data.session) {
+    showMessage("signupMessage", "Account created successfully. Welcome!", "success");
+    setTimeout(() => closeAuth(), 900);
+  } else {
+    showMessage("signupMessage", "Account created. Please check your email and confirm your address before signing in.", "success");
+  }
+});
+
+/* SIGN IN */
+document.getElementById("signinForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("signinSubmit");
+  const email = document.getElementById("signinEmail").value.trim();
+  const password = document.getElementById("signinPassword").value;
+
+  button.disabled = true;
+  button.textContent = "Signing in...";
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  button.disabled = false;
+  button.textContent = "Sign In to Your Account →";
+
+  if (error) {
+    showMessage("signinMessage", error.message, "error");
+    return;
+  }
+
+  closeAuth();
+  showDashboard();
+});
+
+/* DASHBOARD */
+function showDashboard(user) {
+  document.getElementById("publicContent").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+  document.getElementById("guestActions").style.display = "none";
+  document.getElementById("userActions").style.display = "flex";
+
+  const currentUser = user;
+  if (currentUser) {
+    const name = currentUser.user_metadata?.full_name || currentUser.email.split("@")[0];
+    document.getElementById("userName").textContent = name;
+    document.getElementById("accountEmail").textContent = currentUser.email;
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showHome() {
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("publicContent").style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function logout() {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) {
+    alert("Unable to sign out: " + error.message);
+    return;
+  }
+
+  document.getElementById("userActions").style.display = "none";
+  document.getElementById("guestActions").style.display = "flex";
+  showHome();
+}
+
+/* RESTORE EXISTING SESSION */
+async function checkSession() {
+  const { data, error } = await supabaseClient.auth.getSession();
+  if (!error && data.session) {
+    showDashboard(data.session.user);
+  }
+}
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" && session) {
+    showDashboard(session.user);
+  }
+
+  if (event === "SIGNED_OUT") {
+    document.getElementById("userActions").style.display = "none";
+    document.getElementById("guestActions").style.display = "flex";
+    showHome();
+  }
+});
+
+checkSession();
+
+/* SCROLL REVEAL ANIMATIONS */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  revealObserver.observe(element);
+});
+</script>
+
 </body>
 </html>
