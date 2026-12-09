@@ -1,0 +1,11 @@
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "thajfrank-legal-portal",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  }
+}
