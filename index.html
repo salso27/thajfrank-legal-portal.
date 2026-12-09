@@ -5,1330 +5,650 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101d32">
-<title>THAJFRANK LEGAL PORTAL | Legal Research & Learning</title>
-<meta name="description" content="A professional legal research, learning and legal information platform.">
-
+<title>THAJFRANK LEGAL PORTAL</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  --navy: #101d32;
-  --navy2: #172944;
-  --navy3: #203957;
-  --gold: #c5a15b;
-  --gold-light: #e4cc98;
-  --white: #ffffff;
-  --paper: #f5f6f8;
-  --ink: #182338;
-  --muted: #758094;
-  --line: #e7eaf0;
-  --success: #18865b;
-  --danger: #c44747;
-  --shadow: 0 18px 50px rgba(16,29,50,.09);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: Tahoma, Arial, sans-serif;
-  background: var(--paper);
-  color: var(--ink);
-  line-height: 1.6;
-}
-
-button, input, select {
-  font-family: Tahoma, Arial, sans-serif;
-}
-
-button { cursor: pointer; }
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.container {
-  width: min(1180px, 92%);
-  margin: auto;
-}
-
-/* NAVIGATION */
-
-.topbar {
-  background: #0b1729;
-  color: #d7dfeb;
-  font-size: 11px;
-  padding: 8px 0;
-  letter-spacing: .4px;
-}
-
-.topbar-content {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.navbar {
-  background: var(--white);
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.nav-inner {
-  min-height: 82px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.brand {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
-.brand-name {
-  color: var(--navy);
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: 1.1px;
-}
-
-.brand-name span { color: var(--gold); }
-
-.brand-subtitle {
-  font-size: 9px;
-  color: #798397;
-  letter-spacing: 2px;
-  margin-top: 6px;
-  font-weight: bold;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 27px;
-  font-size: 12px;
-  font-weight: bold;
-  color: #4c586c;
-}
-
-.nav-links a:hover { color: var(--gold); }
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.btn {
-  border: none;
-  border-radius: 4px;
-  padding: 12px 19px;
-  font-size: 12px;
-  font-weight: bold;
-  transition: .25s;
-}
-
-.btn-primary {
-  background: var(--navy);
-  color: white;
-}
-
-.btn-primary:hover {
-  background: var(--navy3);
-  transform: translateY(-2px);
-}
-
-.btn-gold {
-  background: var(--gold);
-  color: #142139;
-}
-
-.btn-gold:hover {
-  background: var(--gold-light);
-  transform: translateY(-2px);
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--navy);
-  border: 1px solid #d6dce5;
-}
-
-.btn-outline:hover {
-  border-color: var(--gold);
-  color: #9b7839;
-}
-
-.mobile-menu {
-  display: none;
-  background: none;
-  border: 0;
-  font-size: 25px;
-  color: var(--navy);
-}
-
-/* HERO */
-
-.hero {
-  background:
-    radial-gradient(circle at 80% 20%, rgba(197,161,91,.14), transparent 28%),
-    linear-gradient(115deg, #101d32 0%, #172944 65%, #203957 100%);
-  color: white;
-  padding: 100px 0 95px;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero:after {
-  content: "";
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 50%;
-  right: -120px;
-  bottom: -250px;
-  box-shadow: 0 0 0 55px rgba(255,255,255,.018),
-              0 0 0 110px rgba(255,255,255,.015);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 780px;
-}
-
-.eyebrow {
-  color: var(--gold-light);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 10px;
-  font-weight: bold;
-  margin-bottom: 23px;
-}
-
-.hero h1 {
-  font-size: clamp(34px, 5.2vw, 59px);
-  line-height: 1.13;
-  letter-spacing: -.9px;
-  margin-bottom: 23px;
-  font-weight: 800;
-}
-
-.hero h1 span { color: var(--gold-light); }
-
-.hero-description {
-  color: #c2ccda;
-  font-size: 14px;
-  max-width: 610px;
-  line-height: 2;
-  margin-bottom: 33px;
-}
-
-.hero-buttons {
-  display: flex;
-  gap: 13px;
-  flex-wrap: wrap;
-}
-
-.hero-buttons .btn { padding: 15px 23px; }
-
-.hero-note {
-  color: #aebacc;
-  font-size: 10px;
-  margin-top: 35px;
-  letter-spacing: .6px;
-}
-
-/* SECTION GENERAL */
-
-.section {
-  padding: 82px 0;
-}
-
-.section-heading {
-  max-width: 650px;
-  margin-bottom: 37px;
-}
-
-.section-label {
-  color: #a78343;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 10px;
-  font-weight: bold;
-  margin-bottom: 10px;
-}
-
-.section-heading h2 {
-  color: var(--navy);
-  font-size: clamp(25px, 3vw, 34px);
-  line-height: 1.3;
-  margin-bottom: 12px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-/* FEATURES */
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.feature-card {
-  background: white;
-  border: 1px solid var(--line);
-  padding: 29px 25px;
-  border-radius: 7px;
-  transition: .3s;
-  min-height: 210px;
-}
-
-.feature-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow);
-  border-color: #d7c49e;
-}
-
-.feature-icon {
-  width: 43px;
-  height: 43px;
-  background: #f5f1e8;
-  color: #a78343;
-  display: grid;
-  place-items: center;
-  border-radius: 5px;
-  font-size: 20px;
-  margin-bottom: 20px;
-}
-
-.feature-card h3 {
-  color: var(--navy);
-  font-size: 15px;
-  margin-bottom: 10px;
-}
-
-.feature-card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.9;
-}
-
-.card-link {
-  display: inline-block;
-  color: #a78343;
-  font-size: 11px;
-  font-weight: bold;
-  margin-top: 17px;
-}
-
-/* ABOUT STRIP */
-
-.about-strip {
-  background: #eaeef3;
-  padding: 55px 0;
-}
-
-.about-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 45px;
-}
-
-.about-inner h2 {
-  color: var(--navy);
-  font-size: 27px;
-  line-height: 1.4;
-}
-
-.about-inner p {
-  color: #68758a;
-  font-size: 13px;
-  line-height: 2;
-}
-
-/* LANGUAGE */
-
-.language-section {
-  background: white;
-  padding: 35px 0;
-}
-
-.language-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.language-inner h3 {
-  color: var(--navy);
-  font-size: 16px;
-}
-
-.language-inner p {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.language-tag {
-  border: 1px solid #e1e5eb;
-  padding: 9px 15px;
-  border-radius: 3px;
-  color: #68758a;
-  font-size: 11px;
-  font-weight: bold;
-}
-
-/* FOOTER */
-
-footer {
-  background: #0b1729;
-  color: #aeb9c9;
-  padding: 55px 0 22px;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 40px;
-  padding-bottom: 35px;
-}
-
-.footer-brand {
-  color: white;
-  font-size: 19px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  margin-bottom: 12px;
-}
-
-.footer-brand span { color: var(--gold); }
-
-.footer-description {
-  font-size: 11px;
-  max-width: 320px;
-  line-height: 2;
-  color: #93a0b2;
-}
-
-footer h4 {
-  color: white;
-  font-size: 12px;
-  margin-bottom: 15px;
-}
-
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 11px;
-}
-
-.footer-links a:hover { color: var(--gold-light); }
-
-.copyright {
-  border-top: 1px solid rgba(255,255,255,.1);
-  padding-top: 20px;
-  text-align: center;
-  font-size: 10px;
-  color: #78869a;
-}
-
-/* AUTH MODAL */
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(5,13,25,.76);
-  z-index: 500;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  overflow-y: auto;
-}
-
-.modal-overlay.active { display: flex; }
-
-.auth-modal {
-  width: 100%;
-  max-width: 440px;
-  background: white;
-  border-radius: 7px;
-  padding: 35px;
-  position: relative;
-  box-shadow: 0 25px 80px rgba(0,0,0,.25);
-}
-
-.close-modal {
-  position: absolute;
-  right: 18px;
-  top: 15px;
-  border: none;
-  background: none;
-  font-size: 23px;
-  color: #7a8494;
-}
-
-.modal-brand {
-  color: var(--navy);
-  font-weight: 900;
-  font-size: 19px;
-  letter-spacing: .8px;
-  margin-bottom: 25px;
-}
-
-.modal-brand span { color: var(--gold); }
-
-.auth-modal h2 {
-  color: var(--navy);
-  font-size: 23px;
-  margin-bottom: 7px;
-}
-
-.auth-intro {
-  color: var(--muted);
-  font-size: 11px;
-  margin-bottom: 23px;
-}
-
-.form-group { margin-bottom: 16px; }
-
-.form-group label {
-  display: block;
-  font-size: 11px;
-  font-weight: bold;
-  color: #445168;
-  margin-bottom: 7px;
-}
-
-.form-group input {
-  width: 100%;
-  padding: 13px 12px;
-  border: 1px solid #dce1e9;
-  border-radius: 4px;
-  outline: none;
-  font-size: 12px;
-  background: #fbfcfd;
-}
-
-.form-group input:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(197,161,91,.12);
-}
-
-.auth-submit {
-  width: 100%;
-  margin-top: 5px;
-  padding: 14px;
-}
-
-.auth-switch {
-  text-align: center;
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 20px;
-}
-
-.auth-switch button {
-  border: none;
-  background: none;
-  color: #a78343;
-  font-weight: bold;
-}
-
-.auth-message {
-  font-size: 11px;
-  padding: 11px;
-  border-radius: 4px;
-  margin-bottom: 15px;
-  display: none;
-}
-
-.auth-message.error {
-  display: block;
-  color: #9c3030;
-  background: #fff0f0;
-}
-
-.auth-message.success {
-  display: block;
-  color: #176b4b;
-  background: #eaf8f1;
-}
+:root{
+  --navy:#101d32;--navy2:#172944;--gold:#c5a15b;
+  --paper:#f4f6f9;--white:#fff;--ink:#182338;
+  --muted:#758094;--line:#e7eaf0;--green:#18865b;
+  --red:#bd4545;--shadow:0 12px 35px rgba(16,29,50,.07)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+.btn{border:0;padding:11px 17px;border-radius:4px;font-size:11px;font-weight:bold}
+.primary{background:var(--navy);color:white}
+.gold{background:var(--gold);color:var(--navy)}
+.outline{background:white;border:1px solid var(--line);color:var(--navy)}
+.danger{background:#fff0f0;color:var(--red);border:1px solid #f2d1d1}
+.small{padding:7px 10px;font-size:10px}
+.muted{color:var(--muted)}
+.topline{background:#0b1729;color:#c4cedb;padding:8px 0;font-size:10px}
+.topline .container{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{background:white;border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:20px;font-weight:900;letter-spacing:1px;color:var(--navy)}
+.brand span{color:var(--gold)}
+.brand small{display:block;font-size:9px;letter-spacing:2px;color:#8791a0}
+.navlinks{display:flex;gap:25px;font-size:12px;font-weight:bold;color:#526075}
+.hero{background:linear-gradient(115deg,#101d32,#203957);color:white;padding:95px 0}
+.hero-content{max-width:760px}
+.eyebrow{color:#e4cc98;font-size:10px;letter-spacing:3px;margin-bottom:20px;font-weight:bold}
+.hero h1{font-size:clamp(35px,5vw,58px);line-height:1.15;margin-bottom:20px}
+.hero h1 span{color:#e4cc98}
+.hero p{color:#c5cfdd;max-width:620px;font-size:13px;line-height:2;margin-bottom:28px}
+.section{padding:65px 0}
+.section h2{color:var(--navy);font-size:27px;margin-bottom:12px}
+.section-intro{font-size:12px;color:var(--muted);max-width:650px;margin-bottom:30px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{background:white;border:1px solid var(--line);padding:25px;border-radius:5px}
+.feature h3{font-size:14px;color:var(--navy);margin:12px 0 8px}
+.feature p{font-size:11px;color:var(--muted);line-height:1.9}
+.feature-icon{width:38px;height:38px;background:#f5f1e8;color:#a78343;display:grid;place-items:center;border-radius:4px;font-weight:bold}
+footer{background:#0b1729;color:#aeb9c9;padding:35px 0;text-align:center;font-size:10px}
+
+/* AUTH */
+.overlay{position:fixed;inset:0;background:#071326c9;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px}
+.overlay.active{display:flex}
+.modal{background:white;width:100%;max-width:430px;padding:30px;border-radius:6px;position:relative}
+.close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:25px}
+.modal h2{font-size:22px;color:var(--navy);margin:18px 0 5px}
+.modal p{font-size:11px;color:var(--muted);margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:10px;font-weight:bold;color:#536075;margin-bottom:6px}
+.field input,.field select,.field textarea{
+ width:100%;padding:12px;border:1px solid #dce1e9;border-radius:4px;
+ font-size:11px;background:#fbfcfd;outline:none
+}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.auth-message{font-size:11px;padding:10px;margin:10px 0;border-radius:4px;display:none}
+.auth-message.error{display:block;background:#fff0f0;color:#a33}
+.auth-message.success{display:block;background:#eaf8f1;color:#176b4b}
 
 /* DASHBOARD */
-
-#dashboard {
-  display: none;
-  min-height: 100vh;
-  background: #f4f6f9;
+#dashboard{display:none;min-height:100vh}
+.dash-top{background:var(--navy);color:white;padding:16px 0}
+.dash-top-inner{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.dash-top h2{font-size:16px;letter-spacing:1px}
+.dash-top p{font-size:9px;color:#b7c2d0;letter-spacing:1px}
+.dash-layout{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 65px)}
+.sidebar{background:white;border-right:1px solid var(--line);padding:25px 17px}
+.side-label{font-size:9px;color:#9aa3b1;letter-spacing:1.5px;font-weight:bold;margin:18px 10px 10px}
+.side-link{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:transparent;color:#596579;font-size:11px;border-radius:4px;margin-bottom:4px}
+.side-link:hover,.side-link.active{background:#f5f1e8;color:#96723a}
+.dash-main{padding:30px;min-width:0}
+.welcome{background:linear-gradient(110deg,#14243c,#243d5d);color:white;padding:27px;border-radius:5px;margin-bottom:25px}
+.welcome small{font-size:9px;color:#e4cc98;letter-spacing:2px}
+.welcome h1{font-size:24px;margin:8px 0}
+.welcome p{font-size:11px;color:#c5cfdd}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.page-heading h2{font-size:19px;color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:25px}
+.stat{background:white;border:1px solid var(--line);padding:18px;border-radius:5px}
+.stat small{font-size:9px;color:var(--muted);letter-spacing:.5px}
+.stat strong{display:block;font-size:25px;color:var(--navy);margin-top:7px}
+.panel{background:white;border:1px solid var(--line);border-radius:5px;padding:20px;margin-bottom:20px}
+.panel h3{font-size:13px;color:var(--navy);margin-bottom:15px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:10px;min-width:650px}
+th{text-align:left;background:#f6f7f9;color:#657186;font-size:9px;letter-spacing:.4px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td{color:#465267}
+.status{display:inline-block;padding:4px 7px;border-radius:3px;font-size:9px;background:#f1f3f6;color:#596579}
+.status.published,.status.approved{background:#e8f6ef;color:#18754e}
+.status.pending_review,.status.draft{background:#fff5e5;color:#94702e}
+.status.rejected,.status.archived{background:#fff0f0;color:#ae4141}
+.actions{display:flex;gap:5px;flex-wrap:wrap}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.form-grid .full{grid-column:1/-1}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:11px}
+.notice{background:#fff8e9;border:1px solid #ead8b3;padding:12px;color:#81632e;font-size:10px;border-radius:4px;margin-top:15px}
+#toast{position:fixed;right:20px;bottom:20px;background:var(--navy);color:white;padding:13px 18px;border-radius:4px;font-size:11px;display:none;z-index:2000;max-width:350px}
+#toast.error{background:#9e3333}
+@media(max-width:900px){
+ .features{grid-template-columns:repeat(2,1fr)}
+ .dash-layout{grid-template-columns:1fr}
+ .sidebar{border-right:0;border-bottom:1px solid var(--line)}
+ .sidebar nav{display:flex;flex-wrap:wrap;gap:4px}
+ .side-label{width:100%}
+ .stats{grid-template-columns:repeat(2,1fr)}
 }
-
-.dashboard-top {
-  background: var(--navy);
-  color: white;
-  padding: 18px 0;
-}
-
-.dashboard-top-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-}
-
-.dashboard-top h2 {
-  font-size: 17px;
-  letter-spacing: .7px;
-}
-
-.dashboard-top p {
-  color: #b6c1d0;
-  font-size: 10px;
-}
-
-.dashboard-layout {
-  display: grid;
-  grid-template-columns: 245px 1fr;
-  min-height: calc(100vh - 70px);
-}
-
-.sidebar {
-  background: white;
-  border-right: 1px solid var(--line);
-  padding: 30px 20px;
-}
-
-.sidebar-label {
-  color: #9aa3b1;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  font-weight: bold;
-  margin: 18px 0 12px;
-}
-
-.sidebar-link {
-  display: block;
-  padding: 12px 13px;
-  border-radius: 4px;
-  color: #566277;
-  font-size: 11px;
-  margin-bottom: 5px;
-  cursor: pointer;
-}
-
-.sidebar-link:hover,
-.sidebar-link.active {
-  background: #f3f0e9;
-  color: #96723a;
-}
-
-.dashboard-main { padding: 35px; }
-
-.welcome-panel {
-  background: linear-gradient(110deg, #14243c, #243d5d);
-  color: white;
-  padding: 30px;
-  border-radius: 6px;
-  margin-bottom: 28px;
-}
-
-.welcome-panel small {
-  color: var(--gold-light);
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.welcome-panel h1 {
-  font-size: 25px;
-  margin: 10px 0;
-}
-
-.welcome-panel p {
-  color: #c3cedc;
-  font-size: 12px;
-}
-
-.dashboard-section-title {
-  color: var(--navy);
-  font-size: 17px;
-  margin-bottom: 18px;
-}
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.dashboard-card {
-  background: white;
-  border: 1px solid var(--line);
-  padding: 23px;
-  border-radius: 5px;
-  min-height: 150px;
-}
-
-.dashboard-card .feature-icon {
-  width: 35px;
-  height: 35px;
-  font-size: 16px;
-  margin-bottom: 13px;
-}
-
-.dashboard-card h3 {
-  color: var(--navy);
-  font-size: 13px;
-  margin-bottom: 7px;
-}
-
-.dashboard-card p {
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.8;
-}
-
-.dashboard-card .status {
-  display: inline-block;
-  margin-top: 12px;
-  font-size: 9px;
-  color: #9a783f;
-  background: #f8f2e7;
-  padding: 5px 8px;
-  border-radius: 3px;
-}
-
-.profile-panel {
-  background: white;
-  padding: 22px;
-  margin-top: 25px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-}
-
-.profile-panel h3 {
-  font-size: 14px;
-  color: var(--navy);
-  margin-bottom: 12px;
-}
-
-.profile-panel p {
-  color: #68758a;
-  font-size: 11px;
-  margin: 7px 0;
-  word-break: break-word;
-}
-
-.dashboard-notice {
-  background: #fff8e9;
-  border: 1px solid #ead8b3;
-  color: #81632e;
-  padding: 13px 15px;
-  border-radius: 4px;
-  font-size: 10px;
-  margin-top: 22px;
-}
-
-@media(max-width: 850px) {
-  .nav-links { display: none; }
-  .mobile-menu { display: block; }
-  .feature-grid { grid-template-columns: repeat(2, 1fr); }
-  .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
-  .dashboard-layout { grid-template-columns: 1fr; }
-  .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
-  .sidebar nav { display: flex; flex-wrap: wrap; gap: 5px; }
-  .sidebar-label { width: 100%; }
-  .dashboard-main { padding: 22px 4%; }
-}
-
-@media(max-width: 560px) {
-  .topbar-content { justify-content: center; text-align: center; }
-  .nav-inner { min-height: 70px; }
-  .brand-name { font-size: 17px; }
-  .brand-subtitle { font-size: 8px; }
-  .nav-actions .btn { padding: 10px 11px; font-size: 10px; }
-  .hero { padding: 75px 0; }
-  .hero h1 { font-size: 36px; }
-  .hero-description { font-size: 12px; }
-  .section { padding: 60px 0; }
-  .feature-grid,
-  .dashboard-grid { grid-template-columns: 1fr; }
-  .about-inner { grid-template-columns: 1fr; gap: 18px; }
-  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
-  .auth-modal { padding: 28px 22px; }
-  .dashboard-top-inner { align-items: flex-start; flex-direction: column; }
-  .welcome-panel h1 { font-size: 21px; }
+@media(max-width:600px){
+ .nav{height:auto;padding:15px 0;flex-wrap:wrap}
+ .navlinks{display:none}
+ .hero{padding:65px 0}
+ .features{grid-template-columns:1fr}
+ .dash-main{padding:18px 4%}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .form-grid{grid-template-columns:1fr}
+ .form-grid .full{grid-column:auto}
+ .dash-top-inner{align-items:flex-start}
+ .dash-top h2{font-size:13px}
 }
 </style>
 </head>
-
 <body>
 
 <div id="publicSite">
-
-  <div class="topbar">
-    <div class="container topbar-content">
-      <span>LEGAL KNOWLEDGE • RESEARCH • LEARNING</span>
-      <span>TANZANIA | ENGLISH & KISWAHILI</span>
-    </div>
-  </div>
-
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#" class="brand">
-        <div class="brand-name">THAJFRANK <span>LEGAL</span></div>
-        <div class="brand-subtitle">LEGAL RESEARCH PORTAL</div>
-      </a>
-
-      <nav class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#services">Resources</a>
-        <a href="#about">About</a>
-        <a href="#language">Language</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="btn btn-outline" onclick="openAuth('login')">Sign In</button>
-        <button class="btn btn-primary" onclick="openAuth('signup')">Create Account</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-content">
-          <div class="eyebrow">A smarter approach to legal knowledge</div>
-          <h1>Knowledge of Law.<br><span>Power of Understanding.</span></h1>
-          <p class="hero-description">
-            A digital legal platform designed to support legal research,
-            academic learning and access to legal information, with a focus
-            on the Tanzanian legal system.
-          </p>
-          <div class="hero-buttons">
-            <button class="btn btn-gold" onclick="openAuth('signup')">Get Started →</button>
-            <a href="#services" class="btn btn-outline" style="color:white;border-color:#8290a4">Explore Platform</a>
-          </div>
-          <div class="hero-note">RESEARCH · LEARN · UNDERSTAND · APPLY</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-heading">
-          <div class="section-label">Explore the platform</div>
-          <h2>Your gateway to legal knowledge and research</h2>
-          <p>
-            Access a structured learning and research environment built
-            to make legal information easier to explore and understand.
-          </p>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="feature-icon">§</div>
-            <h3>Tanzanian Laws</h3>
-            <p>Explore legislation, statutory provisions and legal materials relevant to Tanzania.</p>
-            <a href="#" class="card-link" onclick="requireLogin(event)">Explore resources →</a>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon">▤</div>
-            <h3>Case Law Library</h3>
-            <p>A dedicated space for discovering and studying judicial decisions and legal precedents.</p>
-            <a href="#" class="card-link" onclick="requireLogin(event)">Explore cases →</a>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon">✎</div>
-            <h3>Learning Centre</h3>
-            <p>Organised legal learning materials to support students and independent learners.</p>
-            <a href="#" class="card-link" onclick="requireLogin(event)">Start learning →</a>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon">?</div>
-            <h3>Question Bank</h3>
-            <p>Prepare for assessments through a planned legal question and practice environment.</p>
-            <a href="#" class="card-link" onclick="requireLogin(event)">Practise now →</a>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon">AI</div>
-            <h3>AI Legal Assistant</h3>
-            <p>A planned AI-powered legal information assistant for research and learning support.</p>
-            <a href="#" class="card-link" onclick="requireLogin(event)">Access portal →</a>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon">⌕</div>
-            <h3>Legal Research</h3>
-            <p>A central environment for organising legal research and accessing relevant materials.</p>
-            <a href="#" class="card-link" onclick="requireLogin(event)">Explore research →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="about-strip" id="about">
-      <div class="container about-inner">
-        <div>
-          <div class="section-label">Our purpose</div>
-          <h2>Making legal knowledge more accessible, organised and understandable.</h2>
-        </div>
-        <p>
-          THAJFRANK LEGAL PORTAL is being developed as a digital legal
-          knowledge environment. Its purpose is to bring legal learning,
-          research tools and legal information together in one accessible
-          platform. The platform will continue to expand as new resources
-          and features are developed.
-        </p>
-      </div>
-    </section>
-
-    <section class="language-section" id="language">
-      <div class="container language-inner">
-        <div>
-          <h3>Legal knowledge without language barriers.</h3>
-          <p>Designed with English and Kiswahili users in mind.</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <span class="language-tag">ENGLISH</span>
-          <span class="language-tag">KISWAHILI</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand">THAJFRANK <span>LEGAL</span></div>
-          <p class="footer-description">
-            A digital platform for legal research, learning and access
-            to legal information, with a focus on Tanzania.
-          </p>
-        </div>
-        <div>
-          <h4>PLATFORM</h4>
-          <div class="footer-links">
-            <a href="#services">Legal Resources</a>
-            <a href="#services">Learning Centre</a>
-            <a href="#services">Case Law</a>
-            <a href="#services">Question Bank</a>
-          </div>
-        </div>
-        <div>
-          <h4>ACCOUNT</h4>
-          <div class="footer-links">
-            <a href="#" onclick="openAuth('login');return false;">Sign In</a>
-            <a href="#" onclick="openAuth('signup');return false;">Create Account</a>
-            <a href="#about">About the Portal</a>
-          </div>
-        </div>
-      </div>
-      <div class="copyright">
-        © 2026 THAJFRANK LEGAL PORTAL. All rights reserved.
-      </div>
-    </div>
-  </footer>
+ <div class="topline"><div class="container"><span>LEGAL KNOWLEDGE • RESEARCH • LEARNING</span><span>TANZANIA | GLOBAL LEGAL RESOURCES</span></div></div>
+ <header><div class="container nav">
+  <a class="brand" href="#">THAJFRANK <span>LEGAL</span><small>LEGAL RESEARCH PORTAL</small></a>
+  <nav class="navlinks"><a href="#home">Home</a><a href="#services">Resources</a><a href="#about">About</a></nav>
+  <div><button class="btn outline" onclick="openAuth('login')">Sign In</button> <button class="btn primary" onclick="openAuth('signup')">Create Account</button></div>
+ </div></header>
+ <main>
+  <section class="hero" id="home"><div class="container hero-content">
+   <div class="eyebrow">A SMARTER APPROACH TO LEGAL KNOWLEDGE</div>
+   <h1>Knowledge of Law.<br><span>Power of Understanding.</span></h1>
+   <p>A digital legal platform designed to support legal research, academic learning and access to legal information, with a focus on the Tanzanian legal system and global legal developments.</p>
+   <button class="btn gold" onclick="openAuth('signup')">Get Started →</button>
+   <button class="btn outline" style="background:transparent;color:white;border-color:#8290a4" onclick="document.getElementById('services').scrollIntoView()">Explore Platform</button>
+  </div></section>
+  <section class="section" id="services"><div class="container">
+   <h2>Your gateway to legal knowledge</h2>
+   <p class="section-intro">A structured environment for legal research, learning and professional opportunities.</p>
+   <div class="features">
+    <article class="feature"><div class="feature-icon">§</div><h3>Legal Library</h3><p>Legislation, statutory materials and legal documents.</p></article>
+    <article class="feature"><div class="feature-icon">▤</div><h3>Case Law</h3><p>Judicial decisions, judgments and legal precedents.</p></article>
+    <article class="feature"><div class="feature-icon">✎</div><h3>Learning Centre</h3><p>Legal notes, academic resources and learning materials.</p></article>
+    <article class="feature"><div class="feature-icon">?</div><h3>Question Bank</h3><p>Revision questions and legal practice resources.</p></article>
+    <article class="feature"><div class="feature-icon">◆</div><h3>Opportunities Hub</h3><p>Scholarships, internships, jobs, competitions and training.</p></article>
+    <article class="feature"><div class="feature-icon">⌕</div><h3>Legal Research</h3><p>A central environment for organising legal research.</p></article>
+   </div>
+  </div></section>
+  <section class="section" id="about" style="background:#eaeef3"><div class="container">
+   <h2>Making legal knowledge accessible.</h2>
+   <p class="section-intro">THAJFRANK LEGAL PORTAL brings legal learning, research tools and legal information together in one accessible platform. Materials should always be checked against authoritative sources.</p>
+  </div></section>
+ </main>
+ <footer>© 2026 THAJFRANK LEGAL PORTAL. All rights reserved.</footer>
 </div>
 
-<!-- AUTHENTICATION MODAL -->
+<!-- AUTH MODAL -->
+<div class="overlay" id="authModal"><div class="modal">
+ <button class="close" onclick="closeAuth()">×</button>
+ <div class="brand">THAJFRANK <span>LEGAL</span></div>
+ <div id="loginForm">
+  <h2>Welcome Back</h2><p>Sign in to access your portal.</p>
+  <div id="loginMessage" class="auth-message"></div>
+  <form onsubmit="loginUser(event)">
+   <div class="field"><label>Email Address</label><input type="email" id="loginEmail" required></div>
+   <div class="field"><label>Password</label><input type="password" id="loginPassword" required></div>
+   <button class="btn primary" style="width:100%" id="loginButton">SIGN IN</button>
+  </form>
+  <p style="margin-top:17px">No account? <button class="btn small outline" onclick="switchAuth('signup')">Create account</button></p>
+ </div>
+ <div id="signupForm" style="display:none">
+  <h2>Create Account</h2><p>Register to join THAJFRANK LEGAL PORTAL.</p>
+  <div id="signupMessage" class="auth-message"></div>
+  <form onsubmit="registerUser(event)">
+   <div class="field"><label>Full Name</label><input id="signupName" required></div>
+   <div class="field"><label>Email Address</label><input type="email" id="signupEmail" required></div>
+   <div class="field"><label>Password</label><input type="password" id="signupPassword" minlength="6" required></div>
+   <button class="btn primary" style="width:100%" id="signupButton">CREATE ACCOUNT</button>
+  </form>
+  <p style="margin-top:17px">Already registered? <button class="btn small outline" onclick="switchAuth('login')">Sign in</button></p>
+ </div>
+</div></div>
 
-<div class="modal-overlay" id="authModal">
-  <div class="auth-modal">
-    <button class="close-modal" onclick="closeAuth()">×</button>
-
-    <div class="modal-brand">THAJFRANK <span>LEGAL</span></div>
-
-    <div id="loginForm">
-      <h2>Welcome Back</h2>
-      <p class="auth-intro">Sign in to access your legal learning portal.</p>
-
-      <div id="loginMessage" class="auth-message"></div>
-
-      <form onsubmit="loginUser(event)">
-        <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" id="loginEmail" placeholder="Enter your email" required>
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="loginPassword" placeholder="Enter your password" required>
-        </div>
-        <button class="btn btn-primary auth-submit" id="loginButton" type="submit">SIGN IN</button>
-      </form>
-
-      <div class="auth-switch">
-        Don't have an account?
-        <button onclick="switchAuth('signup')">Create account</button>
-      </div>
-    </div>
-
-    <div id="signupForm" style="display:none">
-      <h2>Create Account</h2>
-      <p class="auth-intro">Register to join THAJFRANK LEGAL PORTAL.</p>
-
-      <div id="signupMessage" class="auth-message"></div>
-
-      <form onsubmit="registerUser(event)">
-        <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" id="signupName" placeholder="Enter your full name" required>
-        </div>
-        <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" id="signupEmail" placeholder="Enter your email" required>
-        </div>
-        <div class="form-group">
-          <label>Create Password</label>
-          <input type="password" id="signupPassword" placeholder="At least 6 characters" minlength="6" required>
-        </div>
-        <button class="btn btn-primary auth-submit" id="signupButton" type="submit">CREATE ACCOUNT</button>
-      </form>
-
-      <div class="auth-switch">
-        Already registered?
-        <button onclick="switchAuth('login')">Sign in</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- USER DASHBOARD -->
-
+<!-- DASHBOARD -->
 <section id="dashboard">
-  <div class="dashboard-top">
-    <div class="container dashboard-top-inner">
-      <div>
-        <h2>THAJFRANK LEGAL PORTAL</h2>
-        <p>PERSONAL LEGAL LEARNING DASHBOARD</p>
-      </div>
-      <button class="btn btn-gold" onclick="logoutUser()">Sign Out</button>
-    </div>
-  </div>
-
-  <div class="dashboard-layout">
-    <aside class="sidebar">
-      <div class="sidebar-label">MAIN MENU</div>
-      <nav>
-        <a class="sidebar-link active" href="#dashboardHome">▦ &nbsp; Dashboard</a>
-        <a class="sidebar-link" href="#dashboardResources">§ &nbsp; Legal Resources</a>
-        <a class="sidebar-link" href="#dashboardResources">▤ &nbsp; Case Law</a>
-        <a class="sidebar-link" href="#dashboardResources">✎ &nbsp; Learning Centre</a>
-        <a class="sidebar-link" href="#dashboardResources">? &nbsp; Question Bank</a>
-        <a class="sidebar-link" href="#dashboardResources">AI &nbsp; Legal Assistant</a>
-      </nav>
-
-      <div class="sidebar-label">ACCOUNT</div>
-      <a class="sidebar-link" href="#accountDetails">♙ &nbsp; My Profile</a>
-    </aside>
-
-    <main class="dashboard-main" id="dashboardHome">
-      <div class="welcome-panel">
-        <small>PERSONAL DASHBOARD</small>
-        <h1>Welcome, <span id="welcomeName">User</span></h1>
-        <p>Your legal research and learning environment starts here.</p>
-      </div>
-
-      <h2 class="dashboard-section-title" id="dashboardResources">Explore Your Portal</h2>
-
-      <div class="dashboard-grid">
-        <div class="dashboard-card">
-          <div class="feature-icon">§</div>
-          <h3>Tanzanian Laws</h3>
-          <p>Access the planned legislation and statutory materials library.</p>
-          <span class="status">Coming soon</span>
-        </div>
-
-        <div class="dashboard-card">
-          <div class="feature-icon">▤</div>
-          <h3>Case Law Library</h3>
-          <p>Explore the planned collection of judicial decisions.</p>
-          <span class="status">Coming soon</span>
-        </div>
-
-        <div class="dashboard-card">
-          <div class="feature-icon">✎</div>
-          <h3>Learning Centre</h3>
-          <p>Legal notes, learning materials and academic resources.</p>
-          <span class="status">Coming soon</span>
-        </div>
-
-        <div class="dashboard-card">
-          <div class="feature-icon">?</div>
-          <h3>Question Bank</h3>
-          <p>Legal revision and practice questions.</p>
-          <span class="status">Coming soon</span>
-        </div>
-
-        <div class="dashboard-card">
-          <div class="feature-icon">AI</div>
-          <h3>AI Legal Assistant</h3>
-          <p>AI-supported legal research and learning assistance.</p>
-          <span class="status">Coming soon</span>
-        </div>
-
-        <div class="dashboard-card">
-          <div class="feature-icon">⌕</div>
-          <h3>Research Workspace</h3>
-          <p>A dedicated workspace for organising legal research.</p>
-          <span class="status">Coming soon</span>
-        </div>
-      </div>
-
-      <div class="profile-panel" id="accountDetails">
-        <h3>Account Information</h3>
-        <p><strong>Full Name:</strong> <span id="profileName">—</span></p>
-        <p><strong>Email:</strong> <span id="profileEmail">—</span></p>
-        <p><strong>Account Status:</strong> Registered</p>
-      </div>
-
-      <div class="dashboard-notice">
-        Please note: Some portal sections are still under development.
-        Legal materials and research tools will be introduced as they become available.
-        Always verify legal information against authoritative sources.
-      </div>
-    </main>
-  </div>
+ <div class="dash-top"><div class="container dash-top-inner">
+  <div><h2>THAJFRANK LEGAL PORTAL</h2><p id="dashSubtitle">PERSONAL DASHBOARD</p></div>
+  <button class="btn gold" onclick="logoutUser()">Sign Out</button>
+ </div></div>
+ <div class="dash-layout">
+  <aside class="sidebar">
+   <div class="side-label">WORKSPACE</div>
+   <nav id="sidebarNav"></nav>
+   <div class="side-label">ACCOUNT</div>
+   <button class="side-link" onclick="showProfile()">♙ &nbsp; My Profile</button>
+  </aside>
+  <main class="dash-main">
+   <div id="pageContent"></div>
+  </main>
+ </div>
 </section>
+<div id="toast"></div>
 
 <script>
-/* SUPABASE CONFIGURATION */
+/* SUPABASE */
+const SUPABASE_URL="https://zpdbjwasjaitouipsyfx.supabase.co";
+const SUPABASE_KEY="sb_publishable_Ms3LVjsAEnYt38rbImEBng_hMyp5qCZ";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const SUPABASE_URL = "https://zpdbjwasjaitouipsyfx.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Ms3LVjsAEnYt38rbImEBng_hMyp5qCZ";
+let currentUser=null;
+let currentRole="user";
+let activePage="overview";
+let cachedRecords=[];
+let editingRecord=null;
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const configs={
+ opportunities:{
+  table:"opportunities",title:"Opportunities",singular:"Opportunity",
+  fields:[
+   ["title","Title","text",true],["organization","Organisation","text"],
+   ["category","Category","text",true],["country","Country","text"],
+   ["region","Region","text"],["deadline","Deadline","date"],
+   ["application_url","Application URL","url"],["source_url","Original Source URL","url"],
+   ["summary","Short Summary","textarea"],["description","Description","textarea"],
+   ["eligibility","Eligibility","textarea"]
+  ],columns:["title","organization","country","deadline","status"],
+  searchable:["title","organization","country","category"]
+ },
+ legal_materials:{
+  table:"legal_materials",title:"Legal Library",singular:"Legal Material",
+  fields:[
+   ["title","Title","text",true],["material_type","Material Type","text"],
+   ["jurisdiction","Jurisdiction","text"],["document_url","Document URL","url"],
+   ["source_url","Source URL","url"],["description","Description","textarea"]
+  ],columns:["title","material_type","jurisdiction","status"],
+  searchable:["title","material_type","jurisdiction"]
+ },
+ case_law:{
+  table:"case_law",title:"Case Law",singular:"Case",
+  fields:[
+   ["case_title","Case Title","text",true],["citation","Citation","text"],
+   ["court","Court","text"],["jurisdiction","Jurisdiction","text"],
+   ["decision_date","Decision Date","date"],["judgment_url","Judgment URL","url"],
+   ["source_url","Source URL","url"],["summary","Summary","textarea"]
+  ],columns:["case_title","citation","court","jurisdiction","status"],
+  searchable:["case_title","citation","court","jurisdiction"]
+ },
+ learning_resources:{
+  table:"learning_resources",title:"Learning Centre",singular:"Learning Resource",
+  fields:[
+   ["title","Title","text",true],["subject","Subject","text"],
+   ["language","Language","text"],["resource_url","Resource URL","url"],
+   ["description","Description","textarea"],["content","Learning Content","textarea"]
+  ],columns:["title","subject","language","status"],
+  searchable:["title","subject","language"]
+ }
+};
 
-let currentUser = null;
-
-/* AUTH MODAL */
-
-function openAuth(type) {
-  document.getElementById("authModal").classList.add("active");
-  switchAuth(type);
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function toast(message,error=false){
+ const el=document.getElementById("toast");
+ el.textContent=message;el.className=error?"error":"";
+ el.style.display="block";setTimeout(()=>el.style.display="none",3500);
+}
+function openAuth(type){
+ document.getElementById("authModal").classList.add("active");switchAuth(type);
+}
+function closeAuth(){document.getElementById("authModal").classList.remove("active")}
+function switchAuth(type){
+ document.getElementById("loginForm").style.display=type==="login"?"block":"none";
+ document.getElementById("signupForm").style.display=type==="signup"?"block":"none";
+ ["loginMessage","signupMessage"].forEach(id=>{let e=document.getElementById(id);e.className="auth-message";e.textContent=""});
+}
+function message(id,text,type){
+ const el=document.getElementById(id);el.textContent=text;el.className="auth-message "+type;
 }
 
-function closeAuth() {
-  document.getElementById("authModal").classList.remove("active");
-}
-
-function switchAuth(type) {
-  document.getElementById("loginForm").style.display =
-    type === "login" ? "block" : "none";
-
-  document.getElementById("signupForm").style.display =
-    type === "signup" ? "block" : "none";
-
-  clearMessages();
-}
-
-function clearMessages() {
-  ["loginMessage", "signupMessage"].forEach(id => {
-    const el = document.getElementById(id);
-    el.className = "auth-message";
-    el.textContent = "";
+/* AUTHENTICATION */
+async function registerUser(e){
+ e.preventDefault();
+ const button=document.getElementById("signupButton");
+ button.disabled=true;button.textContent="CREATING ACCOUNT...";
+ try{
+  const {data,error}=await db.auth.signUp({
+   email:document.getElementById("signupEmail").value.trim(),
+   password:document.getElementById("signupPassword").value,
+   options:{data:{full_name:document.getElementById("signupName").value.trim()}}
   });
+  if(error)throw error;
+  if(data.session){await enterPortal(data.user);closeAuth()}
+  else message("signupMessage","Registration successful. Check your email to confirm your account, then sign in.","success");
+ }catch(err){message("signupMessage",err.message,"error")}
+ finally{button.disabled=false;button.textContent="CREATE ACCOUNT"}
+}
+async function loginUser(e){
+ e.preventDefault();
+ const button=document.getElementById("loginButton");
+ button.disabled=true;button.textContent="SIGNING IN...";
+ try{
+  const {data,error}=await db.auth.signInWithPassword({
+   email:document.getElementById("loginEmail").value.trim(),
+   password:document.getElementById("loginPassword").value
+  });
+  if(error)throw error;
+  await enterPortal(data.user);closeAuth();
+ }catch(err){message("loginMessage",err.message,"error")}
+ finally{button.disabled=false;button.textContent="SIGN IN"}
 }
 
-function showMessage(id, message, type) {
-  const el = document.getElementById(id);
-  el.textContent = message;
-  el.className = "auth-message " + type;
+/* ROLE CHECK - ROLE IS READ FROM DATABASE */
+async function enterPortal(user){
+ currentUser=user;
+ const {data:roles,error}=await db.from("user_roles")
+  .select("role").eq("user_id",user.id);
+ if(error){toast("Could not verify account permissions: "+error.message,true);return}
+ currentRole=roles?.some(r=>r.role==="admin")?"admin":"user";
+
+ document.getElementById("publicSite").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ document.getElementById("dashSubtitle").textContent=
+  currentRole==="admin"?"ADMINISTRATION & CONTROL CENTRE":"PERSONAL LEGAL LEARNING DASHBOARD";
+
+ buildNavigation();
+ await renderPage("overview");
+ window.scrollTo(0,0);
+}
+function buildNavigation(){
+ const nav=document.getElementById("sidebarNav");
+ let items=currentRole==="admin"?[
+  ["overview","▦","Overview"],
+  ["opportunities","◆","Opportunities"],
+  ["submissions","⇩","User Submissions"],
+  ["legal_materials","§","Legal Library"],
+  ["case_law","▤","Case Law"],
+  ["learning_resources","✎","Learning Centre"],
+  ["sources","⌕","Opportunity Sources"]
+ ]:[
+  ["overview","▦","Dashboard"],
+  ["public_opportunities","◆","Opportunities"],
+  ["public_legal","§","Legal Library"],
+  ["public_cases","▤","Case Law"],
+  ["public_learning","✎","Learning Centre"]
+ ];
+ nav.innerHTML=items.map(([key,icon,label])=>
+  `<button class="side-link ${activePage===key?"active":""}" onclick="renderPage('${key}')">${icon} &nbsp; ${label}</button>`
+ ).join("");
 }
 
-/* REGISTRATION */
-
-async function registerUser(event) {
-  event.preventDefault();
-
-  const button = document.getElementById("signupButton");
-  const fullName = document.getElementById("signupName").value.trim();
-  const email = document.getElementById("signupEmail").value.trim();
-  const password = document.getElementById("signupPassword").value;
-
-  button.disabled = true;
-  button.textContent = "CREATING ACCOUNT...";
-
-  try {
-    const { data, error } = await supabaseClient.auth.signUp({
-      email: email,
-      password: password,
-      options: {
-        data: {
-          full_name: fullName
-        }
-      }
-    });
-
-    if (error) throw error;
-
-    if (data.session && data.user) {
-      currentUser = data.user;
-      showDashboard(data.user);
-      closeAuth();
-    } else {
-      showMessage(
-        "signupMessage",
-        "Registration received. Please check your email for a confirmation link, then sign in.",
-        "success"
-      );
-    }
-
-  } catch (error) {
-    showMessage("signupMessage", error.message, "error");
-  } finally {
-    button.disabled = false;
-    button.textContent = "CREATE ACCOUNT";
-  }
+/* PAGE ROUTER */
+async function renderPage(page){
+ activePage=page;buildNavigation();
+ const area=document.getElementById("pageContent");
+ area.innerHTML='<div class="panel empty">Loading information...</div>';
+ try{
+  if(page==="overview")return await renderOverview();
+  if(configs[page])return await renderManager(page);
+  if(page==="submissions")return await renderSubmissions();
+  if(page==="sources")return await renderSources();
+  if(page==="public_opportunities")return await renderPublicOpportunities();
+  if(page==="public_legal")return await renderPublicList("legal_materials","Legal Library","title");
+  if(page==="public_cases")return await renderPublicList("case_law","Case Law","case_title");
+  if(page==="public_learning")return await renderPublicList("learning_resources","Learning Centre","title");
+ }catch(err){
+  area.innerHTML=`<div class="panel empty">Unable to load this section: ${esc(err.message)}</div>`;
+ }
 }
 
-/* LOGIN */
+/* OVERVIEW */
+async function countRows(table,query){
+ let q=db.from(table).select("id",{count:"exact",head:true});
+ if(query)q=query(q);
+ const {count,error}=await q;if(error)throw error;return count||0;
+}
+async function renderOverview(){
+ const admin=currentRole==="admin";
+ const area=document.getElementById("pageContent");
+ if(!admin){
+  const name=currentUser.user_metadata?.full_name||currentUser.email.split("@")[0];
+  area.innerHTML=`<div class="welcome"><small>PERSONAL DASHBOARD</small><h1>Karibu, ${esc(name)}</h1><p>Your legal research and learning environment starts here.</p></div>
+  <div class="panel"><h3>Welcome to THAJFRANK LEGAL PORTAL</h3><p class="muted" style="font-size:11px">Explore published legal resources, case law, learning materials and opportunities as they become available.</p></div>`;
+  return;
+ }
+ const [op,pending,materials,cases,learning,sources]=await Promise.all([
+  countRows("opportunities"),
+  countRows("opportunity_submissions",q=>q.eq("status","pending_review")),
+  countRows("legal_materials"),
+  countRows("case_law"),
+  countRows("learning_resources"),
+  countRows("opportunity_sources")
+ ]);
+ area.innerHTML=`
+ <div class="welcome"><small>ADMINISTRATION</small><h1>Welcome, ${esc(currentUser.user_metadata?.full_name||"Administrator")}</h1><p>Manage portal content, review submissions and maintain the quality of published information.</p></div>
+ <div class="page-heading"><h2>Control Centre Overview</h2><span class="status approved">Administrator access verified</span></div>
+ <div class="stats">
+  ${stat("OPPORTUNITIES",op)}${stat("PENDING SUBMISSIONS",pending)}
+  ${stat("LEGAL MATERIALS",materials)}${stat("CASE LAW RECORDS",cases)}
+  ${stat("LEARNING RESOURCES",learning)}${stat("OPPORTUNITY SOURCES",sources)}
+ </div>
+ <div class="panel"><h3>Administration</h3><p class="muted" style="font-size:11px;line-height:2">Use the navigation panel to add and manage opportunities, review user submissions, maintain the legal library, update case law and publish learning materials. Only records marked as published are visible to ordinary users.</p></div>
+ <div class="notice">Publishing legal information is an administrative responsibility. Check the original source and accuracy of each record before publication.</div>`;
+}
+function stat(label,value){return `<div class="stat"><small>${label}</small><strong>${value}</strong></div>`}
 
-async function loginUser(event) {
-  event.preventDefault();
-
-  const button = document.getElementById("loginButton");
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  button.disabled = true;
-  button.textContent = "SIGNING IN...";
-
-  try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email: email,
-      password: password
-    });
-
-    if (error) throw error;
-
-    currentUser = data.user;
-    showDashboard(data.user);
-    closeAuth();
-
-  } catch (error) {
-    showMessage("loginMessage", error.message, "error");
-  } finally {
-    button.disabled = false;
-    button.textContent = "SIGN IN";
-  }
+/* GENERIC CONTENT MANAGEMENT */
+async function renderManager(key){
+ const cfg=configs[key],area=document.getElementById("pageContent");
+ const {data,error}=await db.from(cfg.table).select("*").order("created_at",{ascending:false}).limit(200);
+ if(error)throw error;
+ cachedRecords=data||[];
+ area.innerHTML=`
+ <div class="page-heading"><h2>${cfg.title}</h2><button class="btn primary" onclick="newRecord('${key}')">+ Add ${cfg.singular}</button></div>
+ <div class="panel">
+  <div class="field"><input id="recordSearch" placeholder="Search ${cfg.title.toLowerCase()}..." oninput="filterRecords('${key}')"></div>
+  <div id="recordTable">${recordTable(key,cachedRecords)}</div>
+ </div>`;
+}
+function recordTable(key,records){
+ const cfg=configs[key];
+ if(!records.length)return '<div class="empty">No records found.</div>';
+ return `<div class="table-wrap"><table><thead><tr>${cfg.columns.map(c=>`<th>${c.replaceAll("_"," ").toUpperCase()}</th>`).join("")}<th>ACTIONS</th></tr></thead><tbody>
+ ${records.map(r=>`<tr>${cfg.columns.map(c=>`<td>${c==="status"?`<span class="status ${esc(r[c])}">${esc(r[c])}</span>`:esc(r[c]||"—")}</td>`).join("")}
+ <td><div class="actions">
+ <button class="btn outline small" onclick="editRecord('${key}','${r.id}')">Edit</button>
+ <button class="btn gold small" onclick="changeStatus('${key}','${r.id}','${r.status==="published"?"draft":"published"}')">${r.status==="published"?"Unpublish":"Publish"}</button>
+ <button class="btn danger small" onclick="deleteRecord('${key}','${r.id}')">Delete</button>
+ </div></td></tr>`).join("")}
+ </tbody></table></div>`;
+}
+function filterRecords(key){
+ const term=document.getElementById("recordSearch").value.toLowerCase();
+ const cfg=configs[key];
+ const rows=cachedRecords.filter(r=>cfg.searchable.some(k=>String(r[k]||"").toLowerCase().includes(term)));
+ document.getElementById("recordTable").innerHTML=recordTable(key,rows);
+}
+function newRecord(key){editingRecord=null;showRecordForm(key,{})}
+function editRecord(key,id){
+ editingRecord=cachedRecords.find(r=>r.id===id);
+ if(editingRecord)showRecordForm(key,editingRecord);
+}
+function showRecordForm(key,record){
+ const cfg=configs[key],area=document.getElementById("pageContent");
+ const fields=cfg.fields.map(([name,label,type,required])=>{
+  const value=record[name]??"";
+  return `<div class="field ${type==="textarea"?"full":""}"><label>${label}${required?" *":""}</label>
+  ${type==="textarea"?`<textarea name="${name}">${esc(value)}</textarea>`:`<input type="${type}" name="${name}" value="${esc(value)}" ${required?"required":""}>`}
+  </div>`;
+ }).join("");
+ area.innerHTML=`
+ <div class="page-heading"><h2>${record.id?"Edit":"Add"} ${cfg.singular}</h2><button class="btn outline" onclick="renderPage('${key}')">← Back</button></div>
+ <form class="panel" onsubmit="saveRecord(event,'${key}')">
+  <div class="form-grid">${fields}</div>
+  <div class="field"><label>Publication Status</label><select name="status">
+   <option value="draft" ${record.status==="draft"||!record.status?"selected":""}>Draft</option>
+   <option value="published" ${record.status==="published"?"selected":""}>Published</option>
+   <option value="archived" ${record.status==="archived"?"selected":""}>Archived</option>
+  </select></div>
+  <button class="btn primary" id="saveRecordButton">${record.id?"UPDATE RECORD":"SAVE RECORD"}</button>
+  <button type="button" class="btn outline" onclick="renderPage('${key}')">Cancel</button>
+ </form>`;
+}
+async function saveRecord(e,key){
+ e.preventDefault();
+ const cfg=configs[key],form=e.target,fd=new FormData(form),record={};
+ cfg.fields.forEach(([name])=>record[name]=fd.get(name)||null);
+ record.status=fd.get("status");
+ record.updated_at=new Date().toISOString();
+ if(!editingRecord)record.created_by=currentUser.id;
+ const button=document.getElementById("saveRecordButton");
+ button.disabled=true;button.textContent="SAVING...";
+ try{
+  let result;
+  if(editingRecord)result=await db.from(cfg.table).update(record).eq("id",editingRecord.id);
+  else result=await db.from(cfg.table).insert(record);
+  if(result.error)throw result.error;
+  editingRecord=null;toast("Record saved successfully.");await renderPage(key);
+ }catch(err){toast(err.message,true);button.disabled=false;button.textContent="TRY AGAIN"}
+}
+async function changeStatus(key,id,status){
+ if(!confirm(`Change this record status to ${status}?`))return;
+ const cfg=configs[key];
+ const {error}=await db.from(cfg.table).update({status,updated_at:new Date().toISOString()}).eq("id",id);
+ if(error){toast(error.message,true);return}
+ toast("Publication status updated.");await renderPage(key);
+}
+async function deleteRecord(key,id){
+ if(!confirm("Permanently delete this record? This cannot be undone."))return;
+ const {error}=await db.from(configs[key].table).delete().eq("id",id);
+ if(error){toast(error.message,true);return}
+ toast("Record deleted.");await renderPage(key);
 }
 
-/* DASHBOARD */
-
-function showDashboard(user) {
-  if (!user) return;
-
-  currentUser = user;
-
-  const fullName =
-    user.user_metadata?.full_name ||
-    user.email?.split("@")[0] ||
-    "User";
-
-  document.getElementById("publicSite").style.display = "none";
-  document.getElementById("dashboard").style.display = "block";
-
-  document.getElementById("welcomeName").textContent = fullName;
-  document.getElementById("profileName").textContent = fullName;
-  document.getElementById("profileEmail").textContent = user.email || "—";
-
-  window.scrollTo(0, 0);
+/* USER SUBMISSIONS */
+async function renderSubmissions(){
+ const area=document.getElementById("pageContent");
+ const {data,error}=await db.from("opportunity_submissions").select("*").order("created_at",{ascending:false}).limit(200);
+ if(error)throw error;
+ cachedRecords=data||[];
+ area.innerHTML=`<div class="page-heading"><h2>User Submissions</h2><span class="status pending_review">${cachedRecords.filter(x=>x.status==="pending_review").length} awaiting review</span></div>
+ <div class="panel"><div class="table-wrap"><table><thead><tr><th>TITLE</th><th>ORGANISATION</th><th>COUNTRY</th><th>SUBMITTED</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody>
+ ${cachedRecords.length?cachedRecords.map(r=>`<tr>
+ <td>${esc(r.title)}</td><td>${esc(r.organization||"—")}</td><td>${esc(r.country||"—")}</td>
+ <td>${r.created_at?new Date(r.created_at).toLocaleDateString():"—"}</td>
+ <td><span class="status ${esc(r.status)}">${esc(r.status)}</span></td>
+ <td><div class="actions">
+ <button class="btn outline small" onclick="viewSubmission('${r.id}')">View</button>
+ ${r.status==="pending_review"?`<button class="btn gold small" onclick="reviewSubmission('${r.id}','approved')">Approve</button><button class="btn danger small" onclick="reviewSubmission('${r.id}','rejected')">Reject</button>`:""}
+ </div></td></tr>`).join(""):'<tr><td colspan="6" class="empty">No submissions received yet.</td></tr>'}
+ </tbody></table></div></div>
+ <div class="notice">Approval here records the review decision. It does not automatically publish an opportunity. Create and verify the opportunity separately in the Opportunities section.</div>`;
+}
+function viewSubmission(id){
+ const r=cachedRecords.find(x=>x.id===id);if(!r)return;
+ document.getElementById("pageContent").innerHTML=`
+ <div class="page-heading"><h2>Submission Details</h2><button class="btn outline" onclick="renderPage('submissions')">← Back</button></div>
+ <div class="panel">
+ <h3>${esc(r.title)}</h3>
+ <p style="font-size:11px;line-height:2;color:#566277">
+ <b>Organisation:</b> ${esc(r.organization||"—")}<br>
+ <b>Category:</b> ${esc(r.category||"—")}<br>
+ <b>Country:</b> ${esc(r.country||"—")}<br>
+ <b>Source URL:</b> <a style="color:#96723a" href="${esc(r.source_url)}" target="_blank" rel="noopener">Open original source</a><br>
+ <b>Description:</b><br>${esc(r.description||"No description provided")}<br>
+ <b>Status:</b> ${esc(r.status)}
+ </p></div>`;
+}
+async function reviewSubmission(id,status){
+ if(!confirm(`Are you sure you want to mark this submission as ${status}?`))return;
+ const {error}=await db.from("opportunity_submissions").update({
+  status,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()
+ }).eq("id",id);
+ if(error){toast(error.message,true);return}
+ toast("Submission review saved.");await renderSubmissions();
 }
 
-/* LOGOUT */
-
-async function logoutUser() {
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    alert("Unable to sign out: " + error.message);
-    return;
-  }
-
-  currentUser = null;
-  document.getElementById("dashboard").style.display = "none";
-  document.getElementById("publicSite").style.display = "block";
-
-  window.scrollTo(0, 0);
+/* OPPORTUNITY SOURCES */
+async function renderSources(){
+ const area=document.getElementById("pageContent");
+ const {data,error}=await db.from("opportunity_sources").select("*").order("created_at",{ascending:false});
+ if(error)throw error;
+ cachedRecords=data||[];
+ area.innerHTML=`<div class="page-heading"><h2>Opportunity Sources</h2><button class="btn primary" onclick="sourceForm()">+ Add Source</button></div>
+ <div class="panel"><div class="table-wrap"><table><thead><tr><th>SOURCE</th><th>PLATFORM</th><th>URL</th><th>ACTIVE</th><th>ACTIONS</th></tr></thead><tbody>
+ ${cachedRecords.length?cachedRecords.map(r=>`<tr><td>${esc(r.source_name)}</td><td>${esc(r.platform)}</td><td><a href="${esc(r.source_url)}" target="_blank" rel="noopener">Open source</a></td><td>${r.is_active?"Yes":"No"}</td><td><div class="actions"><button class="btn outline small" onclick="editSource('${r.id}')">Edit</button><button class="btn danger small" onclick="deleteSource('${r.id}')">Delete</button></div></td></tr>`).join(""):'<tr><td colspan="5" class="empty">No sources added.</td></tr>'}
+ </tbody></table></div></div>`;
+}
+function sourceForm(r={}){
+ document.getElementById("pageContent").innerHTML=`
+ <div class="page-heading"><h2>${r.id?"Edit":"Add"} Opportunity Source</h2><button class="btn outline" onclick="renderPage('sources')">← Back</button></div>
+ <form class="panel" onsubmit="saveSource(event,'${r.id||""}')">
+ <div class="field"><label>Source Name</label><input name="source_name" value="${esc(r.source_name||"")}" required></div>
+ <div class="field"><label>Platform</label><input name="platform" value="${esc(r.platform||"Website")}" required></div>
+ <div class="field"><label>Source URL</label><input type="url" name="source_url" value="${esc(r.source_url||"")}" required></div>
+ <div class="field"><label>Access Method</label><select name="access_method"><option>manual</option><option>RSS</option><option>API</option></select></div>
+ <div class="field"><label>Notes</label><textarea name="notes">${esc(r.notes||"")}</textarea></div>
+ <div class="field"><label><input type="checkbox" name="is_active" ${r.is_active===false?"":"checked"} style="width:auto"> Active source</label></div>
+ <button class="btn primary">SAVE SOURCE</button></form>`;
+}
+function editSource(id){const r=cachedRecords.find(x=>x.id===id);if(r)sourceForm(r)}
+async function saveSource(e,id){
+ e.preventDefault();const fd=new FormData(e.target);
+ const record={source_name:fd.get("source_name"),platform:fd.get("platform"),source_url:fd.get("source_url"),access_method:fd.get("access_method"),notes:fd.get("notes"),is_active:fd.has("is_active")};
+ const result=id?await db.from("opportunity_sources").update(record).eq("id",id):await db.from("opportunity_sources").insert(record);
+ if(result.error){toast(result.error.message,true);return}
+ toast("Source saved.");await renderPage("sources");
+}
+async function deleteSource(id){
+ if(!confirm("Delete this source?"))return;
+ const {error}=await db.from("opportunity_sources").delete().eq("id",id);
+ if(error){toast(error.message,true);return}
+ toast("Source deleted.");await renderPage("sources");
 }
 
-/* PROTECTED LINKS */
-
-function requireLogin(event) {
-  event.preventDefault();
-
-  if (currentUser) {
-    alert("This section is still under development. It will be available in a future update.");
-  } else {
-    openAuth("login");
-  }
+/* PUBLIC READ-ONLY PAGES */
+async function renderPublicOpportunities(){
+ const area=document.getElementById("pageContent");
+ const {data,error}=await db.from("opportunities").select("*").eq("status","published").order("deadline",{ascending:true}).limit(100);
+ if(error)throw error;
+ area.innerHTML=`<div class="page-heading"><h2>Opportunities Hub</h2></div>${(data||[]).length?(data||[]).map(r=>`
+ <div class="panel"><h3>${esc(r.title)}</h3><p class="muted" style="font-size:10px">${esc(r.organization||"")} • ${esc(r.country||"")} • ${esc(r.category||"")}</p>
+ <p style="font-size:11px;margin:12px 0">${esc(r.summary||r.description||"")}</p>
+ <p style="font-size:10px;color:#68758a">Deadline: ${esc(r.deadline||"Not specified")}</p>
+ ${r.application_url?`<a class="btn primary small" href="${esc(r.application_url)}" target="_blank" rel="noopener">Application Details ↗</a>`:""}
+ </div>`).join(""):'<div class="panel empty">No published opportunities are available yet.</div>'}`;
+}
+async function renderPublicList(table,title,titleField){
+ const {data,error}=await db.from(table).select("*").eq("status","published").order("created_at",{ascending:false}).limit(100);
+ if(error)throw error;
+ document.getElementById("pageContent").innerHTML=`<div class="page-heading"><h2>${title}</h2></div>
+ ${(data||[]).length?(data||[]).map(r=>`<div class="panel"><h3>${esc(r[titleField])}</h3><p style="font-size:11px;color:#68758a;margin:8px 0">${esc(r.description||r.summary||"")}</p>${r.document_url||r.judgment_url||r.resource_url?`<a class="btn primary small" href="${esc(r.document_url||r.judgment_url||r.resource_url)}" target="_blank" rel="noopener">Open Resource ↗</a>`:""}</div>`).join(""):'<div class="panel empty">No published resources are available yet.</div>'}`;
+}
+async function showProfile(){
+ const {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).single();
+ if(error){toast(error.message,true);return}
+ document.getElementById("pageContent").innerHTML=`
+ <div class="page-heading"><h2>My Profile</h2></div>
+ <form class="panel" onsubmit="updateProfile(event)">
+ <div class="field"><label>Full Name</label><input id="profileFullName" value="${esc(data.full_name||"")}" required></div>
+ <div class="field"><label>Email Address</label><input value="${esc(currentUser.email)}" disabled></div>
+ <div class="field"><label>Account Role</label><input value="${esc(currentRole)}" disabled></div>
+ <button class="btn primary">UPDATE PROFILE</button></form>`;
+}
+async function updateProfile(e){
+ e.preventDefault();
+ const full_name=document.getElementById("profileFullName").value.trim();
+ const {error}=await db.from("profiles").update({full_name,updated_at:new Date().toISOString()}).eq("id",currentUser.id);
+ if(error){toast(error.message,true);return}
+ toast("Profile updated.");
 }
 
-/* RESTORE EXISTING SESSION */
-
-async function restoreSession() {
-  const { data, error } = await supabaseClient.auth.getSession();
-
-  if (!error && data.session?.user) {
-    showDashboard(data.session.user);
-  }
+/* LOGOUT AND SESSION */
+async function logoutUser(){
+ const {error}=await db.auth.signOut();
+ if(error){toast(error.message,true);return}
+ currentUser=null;currentRole="user";
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("publicSite").style.display="block";
+ window.scrollTo(0,0);
 }
-
-/* AUTH STATE CHANGES */
-
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT") {
-    currentUser = null;
-    document.getElementById("dashboard").style.display = "none";
-    document.getElementById("publicSite").style.display = "block";
-  }
-
-  if (event === "SIGNED_IN" && session?.user) {
-    currentUser = session.user;
-  }
+async function restoreSession(){
+ const {data,error}=await db.auth.getSession();
+ if(!error&&data.session?.user)await enterPortal(data.session.user);
+}
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){
+  currentUser=null;currentRole="user";
+  document.getElementById("dashboard").style.display="none";
+  document.getElementById("publicSite").style.display="block";
+ }
 });
-
-/* CLOSE MODAL WHEN CLICKING OUTSIDE */
-
-document.getElementById("authModal").addEventListener("click", function(event) {
-  if (event.target === this) closeAuth();
+document.getElementById("authModal").addEventListener("click",e=>{
+ if(e.target===document.getElementById("authModal"))closeAuth();
 });
-
-/* INITIALISE */
-
 restoreSession();
 </script>
-
 </body>
 </html>
