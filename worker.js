@@ -77,6 +77,7 @@ async function sha256(value) {
     .join("");
 }
 
+
 async function supabaseRequest(env, path, options = {}) {
   const url = `${env.SUPABASE_URL}/rest/v1/${path}`;
 
@@ -84,11 +85,19 @@ async function supabaseRequest(env, path, options = {}) {
     ...options,
     headers: {
       "apikey": env.SUPABASE_SERVICE_ROLE_KEY,
-      "Authorization": `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
       "Content-Type": "application/json",
       ...(options.headers || {})
     }
   });
+
+  const text = await result.text();
+
+  if (!result.ok) {
+    throw new Error(`Supabase error ${result.status}: ${text}`);
+  }
+
+  return text ? JSON.parse(text) : null;
+}
 
   const text = await result.text();
 
